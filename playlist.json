@@ -1,0 +1,36 @@
+{
+  "station": "Radio Romántica",
+  "tagline": "Música para el corazón, a toda hora, en todas partes",
+  "tracks": [
+    {
+      "file": "audio/00-sintonia.mp3",
+      "title": "Sintonía: Bienvenidos",
+      "artist": "Radio Romántica",
+      "duration": 16.04
+    },
+    {
+      "file": "audio/01-noches-de-sevilla.mp3",
+      "title": "Noches de Sevilla",
+      "artist": "Radio Romántica",
+      "duration": 52.04
+    },
+    {
+      "file": "audio/02-vals-del-corazon.mp3",
+      "title": "Vals del Corazón",
+      "artist": "Radio Romántica",
+      "duration": 52.04
+    },
+    {
+      "file": "audio/03-luna-sobre-el-mar.mp3",
+      "title": "Luna sobre el Mar",
+      "artist": "Radio Romántica",
+      "duration": 69.54
+    },
+    {
+      "file": "audio/04-cartas-de-amor.mp3",
+      "title": "Cartas de Amor",
+      "artist": "Radio Romántica",
+      "duration": 58.88
+    }
+  ]
+}
