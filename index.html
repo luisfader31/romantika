@@ -122,18 +122,6 @@
   .sched li.playing{background:rgba(217,167,95,.1); border:1px solid rgba(217,167,95,.35)}
   .sched li.playing .t::after{content:" · en el aire"; color:var(--rose); font-size:12px; font-style:italic}
 
-  /* ---------- rincón personal ---------- */
-  #personal.active{border-color:rgba(226,109,132,.55); box-shadow:0 0 0 1px rgba(226,109,132,.25), 0 18px 50px rgba(0,0,0,.4)}
-  .upload-row{display:flex; gap:12px; align-items:center; flex-wrap:wrap}
-  .filebtn{display:inline-flex; align-items:center; gap:9px; font-weight:700; font-size:14px;
-    color:#1c060d; background:linear-gradient(135deg,#efc0cf,var(--rose) 70%,#c4536b); padding:12px 22px}
-  #pfile{display:none}
-  #plist{list-style:none; margin-top:14px}
-  #plist li{display:flex; align-items:center; gap:12px; padding:9px 10px; border-radius:12px; cursor:pointer}
-  #plist li:hover{background:rgba(244,231,211,.06)}
-  #plist li.cur{background:rgba(226,109,132,.12); border:1px solid rgba(226,109,132,.4)}
-  #plist .n{flex:1; font-weight:600; font-size:14px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
-  #plist .idx{color:var(--gold); font-variant-numeric:tabular-nums; font-size:12.5px; min-width:30px}
   .note{margin-top:14px; font-size:12.5px; line-height:1.55; color:var(--muted);
     border-left:3px solid rgba(217,167,95,.5); padding:8px 14px; background:rgba(217,167,95,.06);
     border-radius:0 10px 10px 0}
@@ -229,23 +217,6 @@
     <ul class="sched" id="sched"></ul>
   </section>
 
-  <section class="card" id="personal">
-    <h2>Tu rincón privado</h2>
-    <p class="card-sub">Sube una canción y escúchala aquí, solo en tu navegador. El directo sigue emitiendo para los demás.</p>
-    <div class="upload-row">
-      <button class="filebtn" id="pbtn">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 6 9h4v7h4V9h4z" transform="rotate(180 12 12)"/><path d="M5 20h14v-2H5z"/></svg>
-        Subir canciones
-      </button>
-      <input type="file" id="pfile" accept="audio/*" multiple>
-      <button class="btn-ghost" id="p-stop" hidden>Volver al directo</button>
-    </div>
-    <ul id="plist"></ul>
-    <p class="note">¿Quieres que tu canción suene <b>para todos</b> en el directo? Añade el archivo a la carpeta
-      <code>audio/</code> y regístrala en <code>playlist.json</code> — las instrucciones están en <code>LEEME.txt</code>.
-      Las pistas actuales son piezas instrumentales de demostración, libres de derechos.</p>
-  </section>
-
   <footer>
     <div class="rr">Radio Romántica</div>
     La emisora que no duerme · emisión continua desde la madrugada del tiempo<br>
@@ -264,8 +235,7 @@
         status=$("#status"), flashEl=$("#flash"), sched=$("#sched"),
         btnPlay=$("#btn-play"), btnPlayTxt=$("#btn-play-txt"), icPlay=$("#ic-play"), icPause=$("#ic-pause"),
         btnLive=$("#btn-live"), vol=$("#vol"),
-        tunein=$("#tunein"), btnTune=$("#btn-tune"),
-        personal=$("#personal"), pbtn=$("#pbtn"), pfile=$("#pfile"), plist=$("#plist"), pstop=$("#p-stop");
+        tunein=$("#tunein"), btnTune=$("#btn-tune");
   let P=null, LOOP=0, CUM=[];
   let playing=false, mode="live", act=null, idx=-2, fading=null;
   let volv=parseFloat(localStorage.getItem("rr-vol")||"0.8");
@@ -322,8 +292,7 @@
   }
   function joinLive(){
     if(!P) return;
-    pausePersonal();
-    mode="live"; personal.classList.remove("active");
+    mode="live";
     const cur=trackAt(programPos());
     switchTo(cur.i, Math.max(0,cur.off));
     playing=true; updatePlayUI();
@@ -336,15 +305,13 @@
 
   /* ---------- UI ---------- */
   function updatePlayUI(){
-    const live=mode==="live";
-    icPlay.style.display=(live&&!playing)?"":"none";
-    icPause.style.display=(live&&playing)?"":"none";
-    btnPlayTxt.textContent = live ? (playing?"Pausar":"Unirme al directo") : "Volver al directo";
-    btnLive.hidden = !( (live&&!playing) || !live );
-    if(live) status.textContent = playing
+    icPlay.style.display=playing?"none":"";
+    icPause.style.display=playing?"":"none";
+    btnPlayTxt.textContent = playing?"Pausar":"Unirme al directo";
+    btnLive.hidden = !playing;
+    status.textContent = playing
       ? "Estás en el directo — sincronizado con todos los oyentes."
       : "Pausado. La emisora sigue su curso: al volver, retomas el minuto exacto en el que va el mundo.";
-    else status.textContent = "Escuchando tu rincón privado (solo se oye en tu navegador).";
   }
   function updateClock(){ clock.textContent=new Date().toLocaleTimeString("es-ES"); }
   function updateNowUI(cur){
@@ -398,47 +365,11 @@
     requestAnimationFrame(frame);
   }
 
-  /* ---------- rincón personal ---------- */
-  const pEl=new Audio();
-  let plistArr=[], pcur=-1;
-  pbtn.addEventListener("click", ()=>pfile.click());
-  pfile.addEventListener("change", ()=>{
-    for(const f of pfile.files) plistArr.push({name:f.name.replace(/\.[^.]+$/,""), url:URL.createObjectURL(f)});
-    renderPlist();
-    personal.classList.add("active");
-    mode="personal"; els.forEach(e=>e.pause()); playing=false; updatePlayUI();
-    if(pcur<0) playPersonal(0);
-  });
-  pEl.addEventListener("ended", ()=>{ if(pcur<plistArr.length-1) playPersonal(pcur+1); });
-  pEl.addEventListener("play", renderPlist);
-  function playPersonal(k){
-    if(!plistArr.length) return;
-    pcur=k; pEl.src=plistArr[k].url; pEl.play().catch(()=>{});
-    renderPlist();
-  }
-  function pausePersonal(){ pEl.pause(); }
-  function renderPlist(){
-    plist.innerHTML="";
-    if(!plistArr.length){ plist.innerHTML=""; return; }
-    plistArr.forEach((s,k)=>{
-      const li=document.createElement("li");
-      if(k===pcur && !pEl.paused) li.classList.add("cur");
-      li.innerHTML=`<span class="idx"></span><span class="n"></span>`;
-      li.querySelector(".idx").textContent=String(k+1).padStart(2,"0");
-      li.querySelector(".n").textContent=s.name;
-      li.addEventListener("click", ()=>{ mode="personal"; els.forEach(e=>e.pause()); personal.classList.add("active"); playPersonal(k); });
-      plist.appendChild(li);
-    });
-    pstop.hidden=false;
-  }
-  pstop.addEventListener("click", joinLive);
-
   /* ---------- eventos ---------- */
   btnTune.addEventListener("click", ()=>{ tunein.classList.add("hide"); joinLive(); });
   btnPlay.addEventListener("click", ()=>{
     if(!P) return;
-    if(mode!=="live") joinLive();
-    else if(playing) pauseLive();
+    if(playing) pauseLive();
     else joinLive();
   });
   btnLive.addEventListener("click", joinLive);
@@ -446,7 +377,6 @@
     volv=vol.value/100;
     localStorage.setItem("rr-vol", String(volv));
     if(act) act.volume=volv;
-    if(pEl) pEl.volume=volv;
   });
 
   /* ---------- arranque ---------- */

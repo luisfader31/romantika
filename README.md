@@ -37,7 +37,7 @@ https://luisfader31.github.io/romantika/
 3. Añade la entrada a `playlist.json` con esa duración exacta (con dos decimales).
 4. Commit y push: en el siguiente bucle suena para todos.
 
-Las pistas actuales son piezas instrumentales románticas de demostración, sintetizadas para la ocasión y libres de derechos: sustitúyelas por tus canciones cuando quieras.
+Las canciones de la parrilla actual son las 6 piezas de la casa (el bucle completo dura 20 min 58 s). Para añadir más, sigue los pasos de arriba.
 
 ---
 

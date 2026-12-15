@@ -15,27 +15,24 @@ CÓMO FUNCIONA (por si quieres tocar las entrañas)
     y sabe así qué pista suena y en qué segundo va.
   · playlist.json es la parrilla: título, artista, archivo y duración.
   · audio/ contiene los archivos mp3.
-  · Las 5 pistas actuales son piezas instrumentales románticas de
-    demostración, sintetizadas para la ocasión, sin derechos de autor.
-    Puedes sustituirlas por tus canciones cuando quieras.
+  · La parrilla actual son las 6 canciones de la casa; el bucle completo
+    dura 20 min 58 s y se repite de corrido, sin parar.
 
-CÓMO PONER TUS CANCIONES (sustituir la demo)
-  1. Exporta tu canción a MP3 estéreo 160 kbps (calidad de radio).
+CÓMO AÑADIR MÁS CANCIONES
+  1. Exporta tu canción a MP3 estéreo (calidad de radio).
      Con Audacity, o con ffmpeg:
-       ffmpeg -i cancion.wav -codec:a libmp3lame -b:a 160k audio/05-mi-cancion.mp3
+       ffmpeg -i cancion.wav -codec:a libmp3lame -b:a 160k audio/07-mi-cancion.mp3
   2. Copia el archivo a la carpeta audio/.
   3. Mira su duración EXACTA (clave para la sincronía):
-       ffprobe -v error -show_entries format=duration -of csv=p=0 audio/05-mi-cancion.mp3
+       ffprobe -v error -show_entries format=duration -of csv=p=0 audio/07-mi-cancion.mp3
   4. Añade su entrada en playlist.json (respeta las comas y las llaves):
-       { "file": "audio/05-mi-cancion.mp3",
+       { "file": "audio/07-mi-cancion.mp3",
          "title": "Mi canción",
          "artist": "Tu nombre",
          "duration": 213.45 }
      La duración debe ser la que devuelva ffprobe, con dos decimales.
   5. Haz commit y push. En el siguiente bucle, todos los oyentes
      escucharán tu canción en la parrilla del directo.
-  Consejo: si ya no quieres las piezas demo (00-04), bórralas de
-  audio/ y quita también sus entradas de playlist.json.
 
 PUBLICAR LA RADIO (GitHub Pages)
   1. En este repositorio: Settings -> Pages.
@@ -53,7 +50,5 @@ NOTAS
   · Los navegadores exigen un clic antes de sonar (política de
     autoplay): por eso existe el botón "Sintonizar el directo".
   · El volumen se guarda en tu navegador para la próxima visita.
-  · "Tu rincón privado" reproduce canciones subidas SOLO en tu
-    navegador; no se emiten al resto (eso requiere añadirlas al repo).
 
 Hecho con amor. — Radio Romántica, la emisora que no duerme.

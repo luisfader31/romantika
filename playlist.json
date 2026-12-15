@@ -3,34 +3,40 @@
   "tagline": "Música para el corazón, a toda hora, en todas partes",
   "tracks": [
     {
-      "file": "audio/00-sintonia.mp3",
-      "title": "Sintonía: Bienvenidos",
-      "artist": "Radio Romántica",
-      "duration": 16.04
+      "file": "audio/01-tainyy-dozhd.mp3",
+      "title": "Тайный дождь (Lluvia secreta)",
+      "artist": "—",
+      "duration": 162.84
     },
     {
-      "file": "audio/01-noches-de-sevilla.mp3",
-      "title": "Noches de Sevilla",
-      "artist": "Radio Romántica",
-      "duration": 52.04
+      "file": "audio/02-tantsuy-so-mnoy.mp3",
+      "title": "Танцуй со мной (Baila conmigo)",
+      "artist": "—",
+      "duration": 259.16
     },
     {
-      "file": "audio/02-vals-del-corazon.mp3",
-      "title": "Vals del Corazón",
-      "artist": "Radio Romántica",
-      "duration": 52.04
+      "file": "audio/03-sudba.mp3",
+      "title": "Судьба (Destino)",
+      "artist": "—",
+      "duration": 182.56
     },
     {
-      "file": "audio/03-luna-sobre-el-mar.mp3",
-      "title": "Luna sobre el Mar",
-      "artist": "Radio Romántica",
-      "duration": 69.54
+      "file": "audio/04-canzone-del-violoncello.mp3",
+      "title": "Canzone del Violoncello nella Fortezza",
+      "artist": "—",
+      "duration": 228.55
     },
     {
-      "file": "audio/04-cartas-de-amor.mp3",
-      "title": "Cartas de Amor",
-      "artist": "Radio Romántica",
-      "duration": 58.88
+      "file": "audio/05-la-ragazza-e-il-mare.mp3",
+      "title": "La Ragazza e il Mare",
+      "artist": "—",
+      "duration": 174.40
+    },
+    {
+      "file": "audio/06-la-duena-de-la-noche.mp3",
+      "title": "La Dueña de la Noche",
+      "artist": "—",
+      "duration": 250.83
     }
   ]
 }
