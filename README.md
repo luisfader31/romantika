@@ -30,6 +30,10 @@ Con GitHub Pages activado (Settings → Pages → Deploy from a branch → `main
 https://luisfader31.github.io/romantika/
 ```
 
+## Idiomas
+
+La interfaz está disponible en **español, русский, italiano e English**. El selector ES · RU · IT · EN está en la cabecera; en la primera visita se detecta el idioma del navegador y la elección se recuerda. La música y la sincronía son idénticas en los cuatro idiomas.
+
 ## Añadir tus canciones
 
 1. Exporta tu canción a MP3 estéreo 160 kbps y guárdala en `audio/`.

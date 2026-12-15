@@ -53,6 +53,14 @@
   @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,77,94,.55)}70%{box-shadow:0 0 0 9px rgba(255,77,94,0)}100%{box-shadow:0 0 0 0 rgba(255,77,94,0)}}
   #clock{font-variant-numeric:tabular-nums}
 
+  /* ---------- selector de idioma ---------- */
+  .langbar{display:flex; gap:4px; border:1px solid rgba(217,167,95,.4); border-radius:999px;
+    padding:4px; background:rgba(21,4,9,.5)}
+  .lang{font-size:11.5px; font-weight:700; letter-spacing:.1em; color:var(--muted);
+    background:none; border-radius:999px; padding:6px 12px; transition:color .15s, background .15s}
+  .lang:hover{color:var(--cream)}
+  .lang.on{color:#1c060d; background:linear-gradient(135deg,#ecc894,var(--gold) 55%,#c08c46)}
+
   /* ---------- tarjeta "ahora suena" ---------- */
   .now-card{margin-top:26px; display:flex; gap:34px; align-items:center;
     background:var(--panel); border:1px solid rgba(217,167,95,.3); border-radius:22px;
@@ -120,7 +128,7 @@
   .sched .t{font-weight:600; flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
   .sched .a{color:var(--muted); font-size:12.5px; white-space:nowrap}
   .sched li.playing{background:rgba(217,167,95,.1); border:1px solid rgba(217,167,95,.35)}
-  .sched li.playing .t::after{content:" · en el aire"; color:var(--rose); font-size:12px; font-style:italic}
+  .sched li.playing .t::after{content:" · " var(--live-tag, "en el aire"); color:var(--rose); font-size:12px; font-style:italic}
 
   .note{margin-top:14px; font-size:12.5px; line-height:1.55; color:var(--muted);
     border-left:3px solid rgba(217,167,95,.5); padding:8px 14px; background:rgba(217,167,95,.06);
@@ -164,9 +172,9 @@
   <div class="tune-card">
     <div class="monogram">RR</div>
     <h1>Radio <em>Romántica</em></h1>
-    <p class="tag">emisión continua · la misma onda para todos</p>
-    <button id="btn-tune">Sintonizar el directo</button>
-    <p class="hint">Esto no es una lista de reproducción: es una emisora que nunca duerme.
+    <p class="tag" data-i18n="tuneTag">emisión continua · la misma onda para todos</p>
+    <button id="btn-tune" data-i18n="btnTune">Sintonizar el directo</button>
+    <p class="hint" data-i18n-html="tuneHint">Esto no es una lista de reproducción: es una emisora que nunca duerme.
       Todos los oyentes escuchan <b>el mismo segundo de la misma canción</b>.
       Si pausas y vuelves, la música ya habrá avanzado — te reconectas al minuto exacto
       en el que va el mundo.</p>
@@ -177,50 +185,56 @@
   <header>
     <div class="brand">
       <h1>Radio <em>Romántica</em></h1>
-      <span class="tag">24 h · sin parar</span>
+      <span class="tag" data-i18n="brandTag">24 h · sin parar</span>
     </div>
     <div class="chips">
-      <span class="chip"><span class="live-dot"></span> en directo</span>
+      <span class="chip"><span class="live-dot"></span> <span data-i18n="onAirChip">en directo</span></span>
       <span class="chip" id="clock">--:--:--</span>
     </div>
+    <nav class="langbar" id="langbar" aria-label="Idioma">
+      <button class="lang" data-lang="es" title="Español" type="button">ES</button>
+      <button class="lang" data-lang="ru" title="Русский" type="button">RU</button>
+      <button class="lang" data-lang="it" title="Italiano" type="button">IT</button>
+      <button class="lang" data-lang="en" title="English" type="button">EN</button>
+    </nav>
   </header>
 
   <section class="now-card">
     <div class="vinyl" id="vinyl"><span class="hole"></span></div>
     <div class="now-info">
-      <span class="onair">suena ahora en la emisora</span>
+      <span class="onair" data-i18n="onair">suena ahora en la emisora</span>
       <div id="now-title">—</div>
       <div id="now-artist">—</div>
       <div class="progress"><i id="prog"></i></div>
       <div class="times"><span id="t-cur">0:00</span><span id="t-total">0:00</span></div>
-      <p class="sync-note">Sincronizado por reloj universal: <b>todos escuchan lo mismo, al mismo tiempo</b>.</p>
+      <p class="sync-note" data-i18n-html="syncNote">Sincronizado por reloj universal: <b>todos escuchan lo mismo, al mismo tiempo</b>.</p>
     </div>
   </section>
 
   <div class="controls">
-    <button class="btn-main" id="btn-play" title="Reproducir o pausar">
+    <button class="btn-main" id="btn-play" title="Reproducir o pausar" data-i18n-title="playTitle">
       <svg id="ic-play" width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
       <svg id="ic-pause" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" style="display:none"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
-      <span id="btn-play-txt">Unirme al directo</span>
+      <span id="btn-play-txt" data-i18n="btnJoin">Unirme al directo</span>
     </button>
-    <button class="btn-ghost" id="btn-live" hidden>Volver al directo</button>
+    <button class="btn-ghost" id="btn-live" data-i18n="btnBackLive" hidden>Volver al directo</button>
     <div class="vol">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M3 10v4h4l5 5V5L7 10H3zm13.5 2a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg>
-      <input type="range" id="vol" min="0" max="100" value="80" aria-label="Volumen">
+      <input type="range" id="vol" min="0" max="100" value="80" aria-label="Volumen" data-i18n-aria="volAria">
     </div>
-    <div id="status">Cargando la programación…</div>
+    <div id="status" data-i18n="loading">Cargando la programación…</div>
   </div>
 
   <section class="card">
-    <h2>Programación</h2>
-    <p class="card-sub">El bucle completo de la emisora, con la hora a la que volverá a sonar cada pieza.</p>
+    <h2 data-i18n="schedTitle">Programación</h2>
+    <p class="card-sub" data-i18n="schedSub">El bucle completo de la emisora, con la hora a la que volverá a sonar cada pieza.</p>
     <ul class="sched" id="sched"></ul>
   </section>
 
   <footer>
     <div class="rr">Radio Romántica</div>
-    La emisora que no duerme · emisión continua desde la madrugada del tiempo<br>
-    La programación se calcula con el reloj universal (UTC): cada oyente escucha el mismo segundo de la misma canción.
+    <p data-i18n="foot1">La emisora que no duerme · emisión continua desde la madrugada del tiempo</p>
+    <p data-i18n="foot2">La programación se calcula con el reloj universal (UTC): cada oyente escucha el mismo segundo de la misma canción.</p>
   </footer>
 </div>
 <div id="flash"></div>
@@ -235,11 +249,148 @@
         status=$("#status"), flashEl=$("#flash"), sched=$("#sched"),
         btnPlay=$("#btn-play"), btnPlayTxt=$("#btn-play-txt"), icPlay=$("#ic-play"), icPause=$("#ic-pause"),
         btnLive=$("#btn-live"), vol=$("#vol"),
-        tunein=$("#tunein"), btnTune=$("#btn-tune");
+        tunein=$("#tunein"), btnTune=$("#btn-tune"),
+        langbar=$("#langbar");
   let P=null, LOOP=0, CUM=[];
   let playing=false, mode="live", act=null, idx=-2, fading=null;
   let volv=parseFloat(localStorage.getItem("rr-vol")||"0.8");
   vol.value=Math.round(volv*100);
+
+  /* ---------- idiomas (i18n) ---------- */
+  const I18N={
+    es:{
+      locale:"es-ES", langAria:"Idioma",
+      docTitle:"Radio Romántica — emisión continua, sincronizada para todos",
+      metaDesc:"Una emisora que nunca duerme: música romántica e instrumental emitida en directo y sincronizada por reloj. Si pausas, al volver la música ya habrá avanzado.",
+      tuneTag:"emisión continua · la misma onda para todos",
+      btnTune:"Sintonizar el directo",
+      tuneHint:"Esto no es una lista de reproducción: es una emisora que nunca duerme. Todos los oyentes escuchan <b>el mismo segundo de la misma canción</b>. Si pausas y vuelves, la música ya habrá avanzado — te reconectas al minuto exacto en el que va el mundo.",
+      brandTag:"24 h · sin parar",
+      onAirChip:"en directo",
+      onair:"suena ahora en la emisora",
+      syncNote:"Sincronizado por reloj universal: <b>todos escuchan lo mismo, al mismo tiempo</b>.",
+      btnJoin:"Unirme al directo", btnPause:"Pausar", btnBackLive:"Volver al directo",
+      playTitle:"Reproducir o pausar", volAria:"Volumen",
+      loading:"Cargando la programación…",
+      stLive:"Estás en el directo — sincronizado con todos los oyentes.",
+      stPaused:"Pausado. La emisora sigue su curso: al volver, retomas el minuto exacto en el que va el mundo.",
+      schedTitle:"Programación",
+      schedSub:"El bucle completo de la emisora, con la hora a la que volverá a sonar cada pieza.",
+      onAirTag:"en el aire",
+      flashErr:"No se pudo cargar una pista — saltando…",
+      flashSync:"Resincronizado con el directo",
+      loadErr:"No se pudo cargar playlist.json — ¿abres la página desde el servidor?",
+      foot1:"La emisora que no duerme · emisión continua desde la madrugada del tiempo",
+      foot2:"La programación se calcula con el reloj universal (UTC): cada oyente escucha el mismo segundo de la misma canción."
+    },
+    ru:{
+      locale:"ru-RU", langAria:"Язык",
+      docTitle:"Radio Romántica — круглосуточный эфир, синхронный для всех",
+      metaDesc:"Радиостанция, которая никогда не умолкает: романтическая музыка в прямом эфире, синхронизированная по часам. Поставили паузу? Вернувшись, вы продолжите с той самой минуты, которая звучит сейчас.",
+      tuneTag:"круглосуточный эфир · одна волна для всех",
+      btnTune:"Слушать прямой эфир",
+      tuneHint:"Это не плейлист: это радиостанция, которая никогда не умолкает. Все слушатели слышат <b>одну и ту же секунду одной и той же песни</b>. Если вы поставили паузу и вернулись — музыка уже ушла вперёд: вы подключаетесь к той самой минуте, которая звучит сейчас.",
+      brandTag:"24 ч · без остановок",
+      onAirChip:"прямой эфир",
+      onair:"сейчас в эфире",
+      syncNote:"Синхронизация по универсальным часам: <b>все слушают одно и то же, одновременно</b>.",
+      btnJoin:"Подключиться к эфиру", btnPause:"Пауза", btnBackLive:"Вернуться в эфир",
+      playTitle:"Воспроизвести или приостановить", volAria:"Громкость",
+      loading:"Загружаем программу…",
+      stLive:"Вы в прямом эфире — синхронно со всеми слушателями.",
+      stPaused:"Пауза. Эфир продолжается: когда вернётесь, продолжите с той самой минуты, которая звучит сейчас.",
+      schedTitle:"Программа",
+      schedSub:"Полный цикл эфира: время, когда снова прозвучит каждая композиция.",
+      onAirTag:"в эфире",
+      flashErr:"Не удалось загрузить трек — пропускаем…",
+      flashSync:"Синхронизировано с эфиром",
+      loadErr:"Не удалось загрузить playlist.json — откройте страницу через сервер.",
+      foot1:"Радиостанция, которая не спит · непрерывное вещание с начала времён",
+      foot2:"Программа рассчитывается по универсальным часам (UTC): каждый слушатель слышит одну и ту же секунду одной и той же песни."
+    },
+    it:{
+      locale:"it-IT", langAria:"Lingua",
+      docTitle:"Radio Romántica — trasmissione continua, sincronizzata per tutti",
+      metaDesc:"Un'emittente che non dorme mai: musica romantica e strumentale trasmessa in diretta e sincronizzata con l'orologio. Se metti in pausa, al tuo ritorno la musica sarà già andata avanti.",
+      tuneTag:"trasmissione continua · la stessa onda per tutti",
+      btnTune:"Sintonizzati sul diretto",
+      tuneHint:"Questa non è una playlist: è un'emittente che non dorme mai. Tutti gli ascoltatori sentono <b>lo stesso secondo dello stesso brano</b>. Se metti in pausa e torni, la musica sarà già andata avanti — ti ricolleghi al minuto esatto in cui è il mondo.",
+      brandTag:"24 h · senza sosta",
+      onAirChip:"in diretta",
+      onair:"in onda ora",
+      syncNote:"Sincronizzata con l'orologio universale: <b>tutti ascoltano la stessa cosa, allo stesso tempo</b>.",
+      btnJoin:"Unisciti al diretto", btnPause:"Pausa", btnBackLive:"Torna al diretto",
+      playTitle:"Riproduci o metti in pausa", volAria:"Volume",
+      loading:"Caricamento della programmazione…",
+      stLive:"Sei nel diretto — sincronizzato con tutti gli ascoltatori.",
+      stPaused:"In pausa. L'emittente va avanti: quando torni, riprendi dal minuto esatto in cui è il mondo.",
+      schedTitle:"Programmazione",
+      schedSub:"Il ciclo completo dell'emittente, con l'ora in cui risuonerà ogni brano.",
+      onAirTag:"in onda",
+      flashErr:"Impossibile caricare un brano — passo al successivo…",
+      flashSync:"Risincronizzato con il diretto",
+      loadErr:"Impossibile caricare playlist.json — apri la pagina tramite un server.",
+      foot1:"L'emittente che non dorme · trasmissione continua dall'alba dei tempi",
+      foot2:"La programmazione è calcolata con l'orologio universale (UTC): ogni ascoltatore sente lo stesso secondo dello stesso brano."
+    },
+    en:{
+      locale:"en-GB", langAria:"Language",
+      docTitle:"Radio Romántica — continuous broadcast, in sync for everyone",
+      metaDesc:"A station that never sleeps: romantic and instrumental music broadcast live and synced by clock. Pause and come back — the music will have moved on.",
+      tuneTag:"continuous broadcast · the same wave for everyone",
+      btnTune:"Tune in live",
+      tuneHint:"This is not a playlist: it's a station that never sleeps. Every listener hears <b>the same second of the same song</b>. If you pause and come back, the music will have moved on — you reconnect to the exact minute where the world is.",
+      brandTag:"24 h · non-stop",
+      onAirChip:"live",
+      onair:"now on air",
+      syncNote:"Synced to the universal clock: <b>everyone hears the same thing, at the same time</b>.",
+      btnJoin:"Join the live stream", btnPause:"Pause", btnBackLive:"Back to the live stream",
+      playTitle:"Play or pause", volAria:"Volume",
+      loading:"Loading the schedule…",
+      stLive:"You are live — in sync with every listener.",
+      stPaused:"Paused. The station keeps playing: when you come back, you rejoin the exact minute where the world is.",
+      schedTitle:"Schedule",
+      schedSub:"The station's full loop, with the time each piece will play again.",
+      onAirTag:"on air",
+      flashErr:"Couldn't load a track — skipping…",
+      flashSync:"Resynced with the live stream",
+      loadErr:"Couldn't load playlist.json — open the page from a server.",
+      foot1:"The station that never sleeps · broadcasting since the dawn of time",
+      foot2:"The schedule is computed on the universal clock (UTC): every listener hears the same second of the same song."
+    }
+  };
+  const LANGS=Object.keys(I18N);
+  let lang="es";
+  (function(){
+    const saved=localStorage.getItem("rr-lang");
+    if(saved && LANGS.indexOf(saved)>=0){ lang=saved; return; }
+    const nav=(navigator.language||"en").slice(0,2).toLowerCase();
+    if(LANGS.indexOf(nav)>=0) lang=nav;
+  })();
+  function t(k){
+    if(I18N[lang] && I18N[lang][k]!==undefined) return I18N[lang][k];
+    return I18N.es[k]!==undefined ? I18N.es[k] : k;
+  }
+  function applyLang(){
+    document.documentElement.lang=lang;
+    document.title=t("docTitle");
+    document.querySelector('meta[name="description"]').setAttribute("content", t("metaDesc"));
+    document.querySelectorAll("[data-i18n]").forEach(el=>{ el.textContent=t(el.dataset.i18n); });
+    document.querySelectorAll("[data-i18n-html]").forEach(el=>{ el.innerHTML=t(el.dataset.i18nHtml); });
+    document.querySelectorAll("[data-i18n-title]").forEach(el=>{ el.setAttribute("title", t(el.dataset.i18nTitle)); });
+    document.querySelectorAll("[data-i18n-aria]").forEach(el=>{ el.setAttribute("aria-label", t(el.dataset.i18nAria)); });
+    document.documentElement.style.setProperty("--live-tag", '"'+t("onAirTag")+'"');
+    langbar.setAttribute("aria-label", t("langAria"));
+    [...langbar.querySelectorAll(".lang")].forEach(b=>b.classList.toggle("on", b.dataset.lang===lang));
+    updatePlayUI(); updateClock();
+  }
+  langbar.addEventListener("click", (e)=>{
+    const b=e.target.closest(".lang");
+    if(!b || b.dataset.lang===lang) return;
+    lang=b.dataset.lang;
+    try{ localStorage.setItem("rr-lang", lang); }catch(_){}
+    applyLang();
+  });
 
   /* ---------- motor de sincronía ---------- */
   const programPos = () => (Date.now()/1000) % LOOP;
@@ -258,7 +409,7 @@
   els.forEach(e=>{ e.preload="auto"; });
   els.forEach(e=>e.addEventListener("ended", ()=>{ if(mode==="live") tick(); }));
   els.forEach(e=>e.addEventListener("error", ()=>{
-    if(mode==="live" && playing && P){ flash("No se pudo cargar una pista — saltando…"); switchTo((idx+1)%P.tracks.length, 0); }
+    if(mode==="live" && playing && P){ flash(t("flashErr")); switchTo((idx+1)%P.tracks.length, 0); }
   }));
   const elIdle=()=>els.find(e=>e!==act)||els[0];
 
@@ -307,13 +458,11 @@
   function updatePlayUI(){
     icPlay.style.display=playing?"none":"";
     icPause.style.display=playing?"":"none";
-    btnPlayTxt.textContent = playing?"Pausar":"Unirme al directo";
+    btnPlayTxt.textContent = playing?t("btnPause"):t("btnJoin");
     btnLive.hidden = !playing;
-    status.textContent = playing
-      ? "Estás en el directo — sincronizado con todos los oyentes."
-      : "Pausado. La emisora sigue su curso: al volver, retomas el minuto exacto en el que va el mundo.";
+    status.textContent = P ? (playing ? t("stLive") : t("stPaused")) : t("loading");
   }
-  function updateClock(){ clock.textContent=new Date().toLocaleTimeString("es-ES"); }
+  function updateClock(){ clock.textContent=new Date().toLocaleTimeString(I18N[lang].locale); }
   function updateNowUI(cur){
     const t=P.tracks[cur.i];
     setNow(t);
@@ -335,7 +484,7 @@
     [...sched.children].forEach((li,k)=>{
       let start=CUM[k];
       if(start<pos && !(cur && k===cur.i)) start+=LOOP;   // la pieza actual muestra la hora en la que empezó
-      li.querySelector(".time").textContent=new Date((base+start)*1000).toLocaleTimeString("es-ES",{hour:"2-digit",minute:"2-digit"});
+      li.querySelector(".time").textContent=new Date((base+start)*1000).toLocaleTimeString(I18N[lang].locale,{hour:"2-digit",minute:"2-digit"});
       li.classList.toggle("playing", mode==="live" && cur && k===cur.i);
     });
   }
@@ -349,7 +498,7 @@
       else if(act && act.readyState>=1){
         const nearEnd = cur.off > P.tracks[cur.i].duration-0.4;
         if(!nearEnd && Math.abs(act.currentTime-cur.off)>1.4){
-          act.currentTime=cur.off; flash("Resincronizado con el directo");
+          act.currentTime=cur.off; flash(t("flashSync"));
         }
       }
     }
@@ -380,6 +529,7 @@
   });
 
   /* ---------- arranque ---------- */
+  applyLang();
   fetch("playlist.json")
     .then(r=>{ if(!r.ok) throw new Error("http "+r.status); return r.json(); })
     .then(p=>{
@@ -390,7 +540,7 @@
       setInterval(tick,1000); tick();
       requestAnimationFrame(frame);
     })
-    .catch(()=>{ status.textContent="No se pudo cargar playlist.json — ¿abres la página desde el servidor?"; });
+    .catch(()=>{ status.textContent=t("loadErr"); });
   els.forEach(e=>e.volume=volv);
   updateClock(); setInterval(updateClock,1000);
 })();

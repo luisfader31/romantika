@@ -34,6 +34,16 @@ CÓMO AÑADIR MÁS CANCIONES
   5. Haz commit y push. En el siguiente bucle, todos los oyentes
      escucharán tu canción en la parrilla del directo.
 
+IDIOMAS (español · русский · italiano · English)
+  · Arriba, a la derecha del título, hay un selector: ES · RU · IT · EN.
+  · La interfaz completa se traduce al instante (botones, estados,
+    programación, avisos, pie de página…).
+  · El idioma se elige solo la primera vez según el navegador del
+    oyente, y se recuerda en visitas siguientes.
+  · La música y la sincronía son idénticas en los cuatro idiomas:
+    solo cambia el texto. El nombre de la emisora, "Radio Romántica",
+    se mantiene como marca en todos ellos.
+
 PUBLICAR LA RADIO (GitHub Pages)
   1. En este repositorio: Settings -> Pages.
   2. En "Build and deployment", Source: "Deploy from a branch".
@@ -49,6 +59,6 @@ NOTAS
     por red).
   · Los navegadores exigen un clic antes de sonar (política de
     autoplay): por eso existe el botón "Sintonizar el directo".
-  · El volumen se guarda en tu navegador para la próxima visita.
+  · El volumen y el idioma se guardan en tu navegador para la próxima visita.
 
 Hecho con amor. — Radio Romántica, la emisora que no duerme.
