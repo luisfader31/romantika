@@ -9,6 +9,7 @@ Cada segundo, el motor de `index.html` calcula, con el reloj universal (UTC), **
 ```
 romantika/
 ├── index.html      → la emisora (motor de sincronía + interfaz)
+├── switcher.js   → botón «Cambiar de radio» con las demás emisoras de Radio Fader
 ├── playlist.json   → la parrilla: canciones y tramos del día (dayparts)
 ├── audio/          → los mp3 que suenan en el directo
 └── LEEME.txt       → guía completa (cómo añadir tus canciones, cómo publicar)
