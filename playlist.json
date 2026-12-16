@@ -37,6 +37,90 @@
       "title": "La Dueña de la Noche",
       "artist": "—",
       "duration": 250.83
+    },
+    {
+      "file": "audio/07-despertar-en-abrazos.mp3",
+      "title": "Despertar en abrazos",
+      "artist": "—",
+      "duration": 142.19
+    },
+    {
+      "file": "audio/08-apariciones.mp3",
+      "title": "Apariciones",
+      "artist": "—",
+      "duration": 173.51
+    },
+    {
+      "file": "audio/09-vstrecha-s-toboy.mp3",
+      "title": "Встреча с тобой (Encuentro contigo)",
+      "artist": "—",
+      "duration": 144.63
+    },
+    {
+      "file": "audio/10-castillos-de-amor.mp3",
+      "title": "Castillos de amor",
+      "artist": "—",
+      "duration": 166.91
+    },
+    {
+      "file": "audio/11-my-s-toboy-pod-snegom.mp3",
+      "title": "Мы с тобой под снегом (Tú y yo bajo la nieve)",
+      "artist": "—",
+      "duration": 241.35
+    },
+    {
+      "file": "audio/12-delicadeza.mp3",
+      "title": "Delicadeza",
+      "artist": "—",
+      "duration": 162.47
+    },
+    {
+      "file": "audio/13-lyubov-v-kosmose.mp3",
+      "title": "Любовь в космосе (El amor en el cosmos)",
+      "artist": "Luis Fader",
+      "duration": 182.11
+    },
+    {
+      "file": "audio/14-promesa-de-amor.mp3",
+      "title": "Promesa de amor",
+      "artist": "—",
+      "duration": 299.71
+    },
+    {
+      "file": "audio/15-la-encantadora.mp3",
+      "title": "La encantadora",
+      "artist": "—",
+      "duration": 150.63
+    }
+  ],
+  "dayparts": [
+    {
+      "key": "m",
+      "name": "mañana",
+      "from": 6,
+      "to": 12,
+      "rotation": [6, 8, 11, 4, 9, 13]
+    },
+    {
+      "key": "t",
+      "name": "tarde",
+      "from": 12,
+      "to": 18,
+      "rotation": [1, 9, 13, 4, 14, 2]
+    },
+    {
+      "key": "v",
+      "name": "anochecer",
+      "from": 18,
+      "to": 21,
+      "rotation": [3, 10, 14, 13, 2]
+    },
+    {
+      "key": "n",
+      "name": "noche",
+      "from": 21,
+      "to": 6,
+      "rotation": [5, 0, 7, 12, 3, 10, 11, 8]
     }
   ]
 }

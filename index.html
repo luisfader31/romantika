@@ -129,6 +129,8 @@
   .sched .a{color:var(--muted); font-size:12.5px; white-space:nowrap}
   .sched li.playing{background:rgba(217,167,95,.1); border:1px solid rgba(217,167,95,.35)}
   .sched li.playing .t::after{content:" · " var(--live-tag, "en el aire"); color:var(--rose); font-size:12px; font-style:italic}
+  .sched li.part{display:block; text-align:center; font-size:11px; font-weight:700; letter-spacing:.24em;
+    text-transform:uppercase; color:var(--gold); padding:14px 0 4px; border-bottom:none; opacity:.85}
 
   .note{margin-top:14px; font-size:12.5px; line-height:1.55; color:var(--muted);
     border-left:3px solid rgba(217,167,95,.5); padding:8px 14px; background:rgba(217,167,95,.06);
@@ -227,8 +229,9 @@
 
   <section class="card">
     <h2 data-i18n="schedTitle">Programación</h2>
-    <p class="card-sub" data-i18n="schedSub">El bucle completo de la emisora, con la hora a la que volverá a sonar cada pieza.</p>
+    <p class="card-sub" data-i18n="schedSub">La pieza en el aire y las cinco próximas, con la hora exacta a la que sonarán.</p>
     <ul class="sched" id="sched"></ul>
+    <p class="note" data-i18n="daypartNote">La parrilla acompaña el día (reloj UTC de la emisora): los temas de noche suenan de 21:00 a 06:00 y los de despertar, por la mañana.</p>
   </section>
 
   <footer>
@@ -251,7 +254,7 @@
         btnLive=$("#btn-live"), vol=$("#vol"),
         tunein=$("#tunein"), btnTune=$("#btn-tune"),
         langbar=$("#langbar");
-  let P=null, LOOP=0, CUM=[];
+  let P=null, DAYPARTS=[];
   let playing=false, mode="live", act=null, idx=-2, fading=null;
   let volv=parseFloat(localStorage.getItem("rr-vol")||"0.8");
   vol.value=Math.round(volv*100);
@@ -275,7 +278,9 @@
       stLive:"Estás en el directo — sincronizado con todos los oyentes.",
       stPaused:"Pausado. La emisora sigue su curso: al volver, retomas el minuto exacto en el que va el mundo.",
       schedTitle:"Programación",
-      schedSub:"El bucle completo de la emisora, con la hora a la que volverá a sonar cada pieza.",
+      schedSub:"La pieza en el aire y las cinco próximas, con la hora exacta a la que sonarán.",
+      daypartNote:"La parrilla acompaña el día (reloj UTC de la emisora): los temas de noche suenan de 21:00 a 06:00 y los de despertar, por la mañana.",
+      partM:"mañana", partT:"tarde", partV:"anochecer", partN:"noche",
       onAirTag:"en el aire",
       flashErr:"No se pudo cargar una pista — saltando…",
       flashSync:"Resincronizado con el directo",
@@ -300,7 +305,9 @@
       stLive:"Вы в прямом эфире — синхронно со всеми слушателями.",
       stPaused:"Пауза. Эфир продолжается: когда вернётесь, продолжите с той самой минуты, которая звучит сейчас.",
       schedTitle:"Программа",
-      schedSub:"Полный цикл эфира: время, когда снова прозвучит каждая композиция.",
+      schedSub:"Композиция в эфире и следующие пять — с точным временем, когда они прозвучат.",
+      daypartNote:"Программа следует за сутками (по часам станции, UTC): ночные композиции звучат с 21:00 до 06:00, а пробуждающие — утром.",
+      partM:"утро", partT:"день", partV:"вечер", partN:"ночь",
       onAirTag:"в эфире",
       flashErr:"Не удалось загрузить трек — пропускаем…",
       flashSync:"Синхронизировано с эфиром",
@@ -325,7 +332,9 @@
       stLive:"Sei nel diretto — sincronizzato con tutti gli ascoltatori.",
       stPaused:"In pausa. L'emittente va avanti: quando torni, riprendi dal minuto esatto in cui è il mondo.",
       schedTitle:"Programmazione",
-      schedSub:"Il ciclo completo dell'emittente, con l'ora in cui risuonerà ogni brano.",
+      schedSub:"Il brano in onda e i prossimi cinque, con l'ora esatta in cui risuoneranno.",
+      daypartNote:"La programmazione segue il giorno (orario UTC della stazione): i brani notturni suonano dalle 21:00 alle 06:00, quelli del risveglio al mattino.",
+      partM:"mattina", partT:"pomeriggio", partV:"sera", partN:"notte",
       onAirTag:"in onda",
       flashErr:"Impossibile caricare un brano — passo al successivo…",
       flashSync:"Risincronizzato con il diretto",
@@ -350,7 +359,9 @@
       stLive:"You are live — in sync with every listener.",
       stPaused:"Paused. The station keeps playing: when you come back, you rejoin the exact minute where the world is.",
       schedTitle:"Schedule",
-      schedSub:"The station's full loop, with the time each piece will play again.",
+      schedSub:"The piece on air and the next five, with the exact time each will play.",
+      daypartNote:"The schedule follows the day (station UTC time): night pieces play from 21:00 to 06:00 and waking pieces in the morning.",
+      partM:"morning", partT:"afternoon", partV:"evening", partN:"night",
       onAirTag:"on air",
       flashErr:"Couldn't load a track — skipping…",
       flashSync:"Resynced with the live stream",
@@ -392,12 +403,48 @@
     applyLang();
   });
 
-  /* ---------- motor de sincronía ---------- */
-  const programPos = () => (Date.now()/1000) % LOOP;
-  function trackAt(pos){
-    let i=CUM.length-1;
-    while(i>0 && pos<CUM[i]) i--;
-    return {i, off:pos-CUM[i]};
+  /* ---------- motor de sincronía: la parrilla acompaña el día ---------- */
+  // DAYPARTS se construye al cargar la parrilla: [{key,from,to,rot,cum,loop,len}]
+  // Cada tramo del día (hora UTC de la emisora) tiene su rotación propia:
+  // los temas de noche solo suenan de noche, los de despertar, por la mañana.
+  function partBounds(T){
+    const day=Math.floor(T/86400)*86400, h=(T-day)/3600;
+    for(let k=0;k<DAYPARTS.length;k++){
+      const d=DAYPARTS[k];
+      if(d.from<=d.to ? (h>=d.from && h<d.to) : (h>=d.from || h<d.to)){
+        const start=(d.from<=d.to || h>=d.from) ? day+d.from*3600 : day-86400+d.from*3600;
+        return {pi:k, partStart:start, partEnd:start+d.len};
+      }
+    }
+    return {pi:DAYPARTS.length-1, partStart:day, partEnd:day+86400};
+  }
+  function programAt(T){
+    const b=partBounds(T), d=DAYPARTS[b.pi];
+    const p=(T-b.partStart)%d.loop;
+    let r=d.cum.length-1;
+    while(r>0 && p<d.cum[r]) r--;
+    const off=p-d.cum[r];
+    return {pi:b.pi, r, i:d.rot[r], off, start:T-off, partStart:b.partStart, partEnd:b.partEnd};
+  }
+  function nextTrack(c){
+    const d=DAYPARTS[c.pi];
+    if(c.start+P.tracks[c.i].duration >= c.partEnd-0.001) return DAYPARTS[(c.pi+1)%DAYPARTS.length].rot[0];
+    return d.rot[(c.r+1)%d.rot.length];
+  }
+  function buildDayparts(p){
+    let list=Array.isArray(p.dayparts)?p.dayparts.slice():[];
+    const valid=d=>Number.isFinite(d.from)&&Number.isFinite(d.to)&&d.from!==d.to
+      &&Array.isArray(d.rotation)&&d.rotation.length>0
+      &&d.rotation.every(i=>Number.isInteger(i)&&i>=0&&i<p.tracks.length);
+    if(!list.length || !list.every(valid)){
+      list=[{key:"a", from:0, to:24, rotation:p.tracks.map((_,k)=>k)}];   // sin tramos válidos: bucle único
+    }
+    DAYPARTS=list.map(d=>{
+      let acc=0;
+      const cum=d.rotation.map(i=>{const c=acc; acc+=p.tracks[i].duration; return c;});
+      return {key:d.key, from:d.from, to:d.to, rot:d.rotation, cum, loop:acc,
+              len:(d.to>d.from ? d.to-d.from : 24-d.from+d.to)*3600};
+    });
   }
   function fmt(s){ s=Math.max(0,Math.floor(s)); return Math.floor(s/60)+":"+String(s%60).padStart(2,"0"); }
   function flash(msg){
@@ -409,7 +456,7 @@
   els.forEach(e=>{ e.preload="auto"; });
   els.forEach(e=>e.addEventListener("ended", ()=>{ if(mode==="live") tick(); }));
   els.forEach(e=>e.addEventListener("error", ()=>{
-    if(mode==="live" && playing && P){ flash(t("flashErr")); switchTo((idx+1)%P.tracks.length, 0); }
+    if(mode==="live" && playing && P){ flash(t("flashErr")); switchTo(nextTrack(programAt(Date.now()/1000)), 0); }
   }));
   const elIdle=()=>els.find(e=>e!==act)||els[0];
 
@@ -444,7 +491,7 @@
   function joinLive(){
     if(!P) return;
     mode="live";
-    const cur=trackAt(programPos());
+    const cur=programAt(Date.now()/1000);
     switchTo(cur.i, Math.max(0,cur.off));
     playing=true; updatePlayUI();
   }
@@ -469,30 +516,55 @@
     prog.style.width=Math.min(100,(cur.off/t.duration)*100)+"%";
     tCur.textContent=fmt(cur.off);
   }
-  function buildSchedule(){
-    sched.innerHTML="";
-    P.tracks.forEach(t=>{
-      const li=document.createElement("li");
-      li.innerHTML=`<span class="time">--:--</span><span class="t"></span><span class="a"></span>`;
-      li.querySelector(".t").textContent=t.title;
-      li.querySelector(".a").textContent=t.artist;
-      sched.appendChild(li);
-    });
+  const NEXT=5;   // piezas próximas visibles en la programación
+  let schedKey="";
+  const PARTI18N={m:"partM", t:"partT", v:"partV", n:"partN"};
+  function scheduleItems(nowMs){
+    const items=[];
+    let cur=programAt(nowMs/1000);
+    items.push({i:cur.i, start:cur.start, pi:cur.pi});
+    let guard=0;
+    while(items.length<1+NEXT && guard++<100){
+      let tSong=cur.start+P.tracks[cur.i].duration, npi=cur.pi, r;
+      if(tSong>=cur.partEnd-0.001){ tSong=cur.partEnd; npi=(cur.pi+1)%DAYPARTS.length; r=0; }   // corte de tramo
+      else r=(cur.r+1)%DAYPARTS[cur.pi].rot.length;
+      const i=DAYPARTS[npi].rot[r];
+      items.push({i, start:tSong, pi:npi, turn:npi!==cur.pi});
+      cur = npi===cur.pi
+        ? {pi:npi, r, i, start:tSong, partStart:cur.partStart, partEnd:cur.partEnd}
+        : {pi:npi, r, i, start:tSong, partStart:tSong, partEnd:tSong+DAYPARTS[npi].len};
+    }
+    return items;
   }
-  function updateScheduleUI(cur){
-    const pos=programPos(), base=Date.now()/1000-pos;
-    [...sched.children].forEach((li,k)=>{
-      let start=CUM[k];
-      if(start<pos && !(cur && k===cur.i)) start+=LOOP;   // la pieza actual muestra la hora en la que empezó
-      li.querySelector(".time").textContent=new Date((base+start)*1000).toLocaleTimeString(I18N[lang].locale,{hour:"2-digit",minute:"2-digit"});
-      li.classList.toggle("playing", mode==="live" && cur && k===cur.i);
-    });
+  function updateScheduleUI(){
+    const items=scheduleItems(Date.now());
+    const key=items.map(it=>it.i+":"+Math.round(it.start)).join(",")+"|"+lang;
+    if(key!==schedKey){
+      schedKey=key;
+      sched.innerHTML="";
+      items.forEach((it,n)=>{
+        if(it.turn && n>0){
+          const lb=document.createElement("li");
+          lb.className="part";
+          lb.textContent="— "+t(PARTI18N[DAYPARTS[it.pi].key]||"partN")+" —";
+          sched.appendChild(lb);
+        }
+        const src=P.tracks[it.i];
+        const li=document.createElement("li");
+        li.innerHTML=`<span class="time">--:--</span><span class="t"></span><span class="a"></span>`;
+        li.querySelector(".t").textContent=src.title;
+        li.querySelector(".a").textContent=src.artist;
+        li.querySelector(".time").textContent=new Date(it.start*1000).toLocaleTimeString(I18N[lang].locale,{hour:"2-digit",minute:"2-digit"});
+        if(n===0) li.classList.add("playing");
+        sched.appendChild(li);
+      });
+    }
   }
   function tick(){
     if(!P) return;
     updateClock();
-    if(mode!=="live"){ updateScheduleUI(null); return; }
-    const cur=trackAt(programPos());
+    if(mode!=="live"){ updateScheduleUI(); return; }
+    const cur=programAt(Date.now()/1000);
     if(playing){
       if(cur.i!==idx) switchTo(cur.i, Math.max(0,cur.off));
       else if(act && act.readyState>=1){
@@ -502,15 +574,15 @@
         }
       }
     }
-    const remain=P.tracks[cur.i].duration-cur.off;
+    const remain=Math.min(cur.start+P.tracks[cur.i].duration, cur.partEnd)-Date.now()/1000;
     if(remain<20){
-      const idle=elIdle(), next=(cur.i+1)%P.tracks.length;
-      if(idle.dataset.src!==P.tracks[next].file){ idle.dataset.src=P.tracks[next].file; idle.src=P.tracks[next].file; }
+      const nx=nextTrack(cur), idle=elIdle();
+      if(idle.dataset.src!==P.tracks[nx].file){ idle.dataset.src=P.tracks[nx].file; idle.src=P.tracks[nx].file; }
     }
-    updateNowUI(cur); updateScheduleUI(cur);
+    updateNowUI(cur); updateScheduleUI();
   }
   function frame(){
-    if(P) vinyl.style.transform="rotate("+((programPos()*6)%360)+"deg)";
+    if(P) vinyl.style.transform="rotate("+((programAt(Date.now()/1000).off*6)%360)+"deg)";
     requestAnimationFrame(frame);
   }
 
@@ -534,9 +606,8 @@
     .then(r=>{ if(!r.ok) throw new Error("http "+r.status); return r.json(); })
     .then(p=>{
       P=p;
-      LOOP=P.tracks.reduce((s,t)=>s+t.duration,0);
-      let acc=0; CUM=P.tracks.map(t=>{const c=acc; acc+=t.duration; return c;});
-      buildSchedule(); updatePlayUI();
+      buildDayparts(p);
+      updatePlayUI();
       setInterval(tick,1000); tick();
       requestAnimationFrame(frame);
     })

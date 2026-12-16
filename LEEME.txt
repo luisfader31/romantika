@@ -10,28 +10,49 @@ QUÉ ES
   ya ha avanzado: te reconectas al minuto exacto en el que va el mundo.
 
 CÓMO FUNCIONA (por si quieres tocar las entrañas)
-  · index.html contiene el motor: cada segundo calcula
-      posicion = (hora_actual_en_segundos) MODULO (duracion_total_parrilla)
-    y sabe así qué pista suena y en qué segundo va.
-  · playlist.json es la parrilla: título, artista, archivo y duración.
+  · index.html contiene el motor: cada segundo calcula, con el reloj
+    universal (UTC), qué tramo del día rige, en qué punto de su
+    rotación está y en qué segundo va la canción.
+  · playlist.json es la parrilla: título, artista, archivo y duración
+    de cada canción, y los "dayparts" (tramos del día) con la
+    rotación propia de cada uno.
   · audio/ contiene los archivos mp3.
-  · La parrilla actual son las 6 canciones de la casa; el bucle completo
-    dura 20 min 58 s y se repite de corrido, sin parar.
+  · La parrilla actual son las 15 canciones de la casa, repartidas
+    por tramos: cada tramo repite su rotación de corrido, sin parar,
+    y a la hora exacta del cambio cede el testigo al siguiente.
+
+LA PARRILLA SIGUE EL DÍA (horario UTC de la emisora)
+  · Mañana (06:00–12:00): abre con "Despertar en abrazos" — los
+    temas de despertar suenan por la mañana.
+  · Tarde (12:00–18:00): abre con "Танцуй со мной (Baila conmigo)".
+  · Anochecer (18:00–21:00): abre con "Canzone del Violoncello".
+  · Noche (21:00–06:00): abre con "La Dueña de la Noche" — los temas
+    de noche ("Apariciones", "Любовь в космосе", "Тайный дождь"…)
+    solo suenan de noche.
+  · En la página, la programación muestra la pieza en el aire y las
+    cinco próximas con su hora exacta; cuando la ventana cruza una
+    frontera de tramo, aparece el nombre del tramo (mañana, tarde…).
+  · Para reasignar una canción a otro tramo: en playlist.json, mueve
+    su número de la lista "rotation" de un daypart a otro (los
+    números son posiciones dentro de "tracks", empezando por 0; una
+    canción puede estar en varios tramos).
 
 CÓMO AÑADIR MÁS CANCIONES
   1. Exporta tu canción a MP3 estéreo (calidad de radio).
      Con Audacity, o con ffmpeg:
-       ffmpeg -i cancion.wav -codec:a libmp3lame -b:a 160k audio/07-mi-cancion.mp3
+       ffmpeg -i cancion.wav -codec:a libmp3lame -b:a 160k audio/16-mi-cancion.mp3
   2. Copia el archivo a la carpeta audio/.
   3. Mira su duración EXACTA (clave para la sincronía):
-       ffprobe -v error -show_entries format=duration -of csv=p=0 audio/07-mi-cancion.mp3
+       ffprobe -v error -show_entries format=duration -of csv=p=0 audio/16-mi-cancion.mp3
   4. Añade su entrada en playlist.json (respeta las comas y las llaves):
-       { "file": "audio/07-mi-cancion.mp3",
+       { "file": "audio/16-mi-cancion.mp3",
          "title": "Mi canción",
          "artist": "Tu nombre",
          "duration": 213.45 }
      La duración debe ser la que devuelva ffprobe, con dos decimales.
-  5. Haz commit y push. En el siguiente bucle, todos los oyentes
+  5. Mete su número en la "rotation" del tramo donde quieras que
+     suene (mañana, tarde, anochecer o noche).
+  6. Haz commit y push. En el siguiente bucle, todos los oyentes
      escucharán tu canción en la parrilla del directo.
 
 IDIOMAS (español · русский · italiano · English)
