@@ -1,5 +1,5 @@
 ==========================================================
- RADIO ROMÁNTICA — guía de la emisora
+ LUZ ROMÁNTICA — guía de la emisora
 ==========================================================
 
 QUÉ ES
@@ -62,7 +62,7 @@ IDIOMAS (español · русский · italiano · English)
   · El idioma se elige solo la primera vez según el navegador del
     oyente, y se recuerda en visitas siguientes.
   · La música y la sincronía son idénticas en los cuatro idiomas:
-    solo cambia el texto. El nombre de la emisora, "Radio Romántica",
+    solo cambia el texto. El nombre de la emisora, "Luz Romántica",
     se mantiene como marca en todos ellos.
 
 PUBLICAR LA RADIO (GitHub Pages)
@@ -82,4 +82,4 @@ NOTAS
     autoplay): por eso existe el botón "Sintonizar el directo".
   · El volumen y el idioma se guardan en tu navegador para la próxima visita.
 
-Hecho con amor. — Radio Romántica, la emisora que no duerme.
+Hecho con amor. — Luz Romántica, la emisora que no duerme.

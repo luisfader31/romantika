@@ -1,4 +1,4 @@
-# Radio Romántica
+# Luz Romántica
 
 Una emisora online que **nunca duerme**: no es una lista de reproducción, es emisión continua sincronizada por reloj. Todos los oyentes escuchan el mismo segundo de la misma canción; si pausas y vuelves, la música ya habrá avanzado.
 
@@ -44,4 +44,4 @@ La parrilla actual son las 15 piezas de la casa, repartidas por tramos del día.
 
 ---
 
-Hecha con amor. *Radio Romántica, la emisora que no duerme.*
+Hecha con amor. *Luz Romántica, la emisora que no duerme.*
