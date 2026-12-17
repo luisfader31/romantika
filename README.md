@@ -19,6 +19,10 @@ romantika/
 
 La programación acompaña las horas (siempre en UTC de la emisora): los **temas de noche solo suenan de noche** (21:00–06:00, con *La Dueña de la Noche*, *Apariciones*, *Любовь в космосе* o *Тайный дождь*) y los **de despertar, por la mañana** (06:00–12:00, abriendo con *Despertar en abrazos*). La tarde (12:00–18:00) abre con *Танцуй со мной* y el anochecer (18:00–21:00), con *Canzone del Violoncello*. Cada tramo repite su rotación y a la hora exacta cede el testigo al siguiente; en la página, la programación muestra la pieza en el aire y las cinco próximas, con el nombre del tramo cuando cruza una frontera. Para reasignar una canción a otro tramo, mueve su número en la lista `rotation` del `daypart` correspondiente en `playlist.json`.
 
+## Spots cada 15 minutos
+
+Cada 15 minutos suena un spot de la emisora (`audio/spots/`): entre canciones, justo después de las :00, :15, :30 y :45, sin cortar ninguna. Los cuatro spots se turnan en orden (1, 2, 3, 4). Se configuran en `playlist.json`, en `"spots"`: `everyMin` es el intervalo en minutos y `items` la lista de spots, con su duración exacta.
+
 ## Escuchar
 
 Abre la página, pulsa **Sintonizar el directo** y ya estás dentro. El disco gira en sincronía con la emisora: todos los visitantes lo ven en la misma posición.
