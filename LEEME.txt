@@ -37,6 +37,14 @@ LA PARRILLA SIGUE EL DÍA (horario UTC de la emisora)
     números son posiciones dentro de "tracks", empezando por 0; una
     canción puede estar en varios tramos).
 
+SPOTS CADA 15 MINUTOS
+  · Cada 15 minutos suena un spot de la emisora (carpeta audio/spots/):
+    entre canciones, justo después de las :00, :15, :30 y :45. Nunca
+    corta una canción: espera a que termine la que está sonando.
+  · Los cuatro spots se turnan en orden (1, 2, 3, 4).
+  · Se configuran en playlist.json, en "spots": "everyMin" es cada
+    cuántos minutos, e "items" la lista de spots con su duración exacta.
+
 CÓMO AÑADIR MÁS CANCIONES
   1. Exporta tu canción a MP3 estéreo (calidad de radio).
      Con Audacity, o con ffmpeg:

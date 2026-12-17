@@ -281,7 +281,7 @@
       schedSub:"La pieza en el aire y las cinco próximas, con la hora exacta a la que sonarán.",
       daypartNote:"La parrilla acompaña el día (reloj UTC de la emisora): los temas de noche suenan de 21:00 a 06:00 y los de despertar, por la mañana.",
       partM:"mañana", partT:"tarde", partV:"anochecer", partN:"noche",
-      onAirTag:"en el aire",
+      onAirTag:"en el aire", spotTag:"📻 spot de la emisora",
       flashErr:"No se pudo cargar una pista — saltando…",
       flashSync:"Resincronizado con el directo",
       loadErr:"No se pudo cargar playlist.json — ¿abres la página desde el servidor?",
@@ -308,7 +308,7 @@
       schedSub:"Композиция в эфире и следующие пять — с точным временем, когда они прозвучат.",
       daypartNote:"Программа следует за сутками (по часам станции, UTC): ночные композиции звучат с 21:00 до 06:00, а пробуждающие — утром.",
       partM:"утро", partT:"день", partV:"вечер", partN:"ночь",
-      onAirTag:"в эфире",
+      onAirTag:"в эфире", spotTag:"📻 позывной станции",
       flashErr:"Не удалось загрузить трек — пропускаем…",
       flashSync:"Синхронизировано с эфиром",
       loadErr:"Не удалось загрузить playlist.json — откройте страницу через сервер.",
@@ -335,7 +335,7 @@
       schedSub:"Il brano in onda e i prossimi cinque, con l'ora esatta in cui risuoneranno.",
       daypartNote:"La programmazione segue il giorno (orario UTC della stazione): i brani notturni suonano dalle 21:00 alle 06:00, quelli del risveglio al mattino.",
       partM:"mattina", partT:"pomeriggio", partV:"sera", partN:"notte",
-      onAirTag:"in onda",
+      onAirTag:"in onda", spotTag:"📻 spot dell'emittente",
       flashErr:"Impossibile caricare un brano — passo al successivo…",
       flashSync:"Risincronizzato con il diretto",
       loadErr:"Impossibile caricare playlist.json — apri la pagina tramite un server.",
@@ -362,7 +362,7 @@
       schedSub:"The piece on air and the next five, with the exact time each will play.",
       daypartNote:"The schedule follows the day (station UTC time): night pieces play from 21:00 to 06:00 and waking pieces in the morning.",
       partM:"morning", partT:"afternoon", partV:"evening", partN:"night",
-      onAirTag:"on air",
+      onAirTag:"on air", spotTag:"📻 station spot",
       flashErr:"Couldn't load a track — skipping…",
       flashSync:"Resynced with the live stream",
       loadErr:"Couldn't load playlist.json — open the page from a server.",
@@ -418,19 +418,51 @@
     }
     return {pi:DAYPARTS.length-1, partStart:day, partEnd:day+86400};
   }
+  // Spots de la emisora (playlist.json → "spots"): uno cada everyMin minutos, entre canciones,
+  // justo después de cada marca (:00, :15, :30, :45 en UTC). Rotan en orden según la marca.
+  // Cada tramo, al empezar, arma su línea de tiempo fija (canciones de su rotación + spots),
+  // igual para todos los oyentes: la sincronía sigue dependiendo solo del reloj.
+  let SPOTS=[], SPOT_EVERY=0;
+  const TL=new Map();
+  function timeline(pi, partStart){
+    const key=pi+":"+partStart;
+    let tl=TL.get(key);
+    if(tl) return tl;
+    const d=DAYPARTS[pi], partEnd=partStart+d.len;
+    tl=[];
+    let t=partStart, r=0, nextMark=SPOT_EVERY ? Math.ceil(partStart/SPOT_EVERY)*SPOT_EVERY : Infinity;
+    while(t<partEnd){
+      if(t>=nextMark-0.001){
+        const q=Math.floor((t+0.001)/SPOT_EVERY);
+        const i=SPOTS[q%SPOTS.length];
+        tl.push({i, start:t, spot:true});
+        t+=P.tracks[i].duration;
+        nextMark=(q+1)*SPOT_EVERY;
+        continue;
+      }
+      const i=d.rot[r];
+      tl.push({i, start:t});
+      t+=P.tracks[i].duration;
+      r=(r+1)%d.rot.length;
+    }
+    if(TL.size>8) TL.delete(TL.keys().next().value);
+    TL.set(key, tl);
+    return tl;
+  }
   function programAt(T){
-    const b=partBounds(T), d=DAYPARTS[b.pi];
-    const p=(T-b.partStart)%d.loop;
-    let r=d.cum.length-1;
-    while(r>0 && p<d.cum[r]) r--;
-    const off=p-d.cum[r];
-    return {pi:b.pi, r, i:d.rot[r], off, start:T-off, partStart:b.partStart, partEnd:b.partEnd};
+    const b=partBounds(T), tl=timeline(b.pi, b.partStart);
+    let lo=0, hi=tl.length-1;
+    while(lo<hi){ const m=(lo+hi+1)>>1; if(tl[m].start<=T) lo=m; else hi=m-1; }
+    const it=tl[lo];
+    return {pi:b.pi, k:lo, i:it.i, off:T-it.start, start:it.start, partStart:b.partStart, partEnd:b.partEnd};
   }
-  function nextTrack(c){
-    const d=DAYPARTS[c.pi];
-    if(c.start+P.tracks[c.i].duration >= c.partEnd-0.001) return DAYPARTS[(c.pi+1)%DAYPARTS.length].rot[0];
-    return d.rot[(c.r+1)%d.rot.length];
+  function stepNext(c){   // la pieza que sigue a c (puede ser del tramo siguiente)
+    const tl=timeline(c.pi, c.partStart);
+    if(c.k+1<tl.length){ const it=tl[c.k+1]; return {pi:c.pi, k:c.k+1, i:it.i, start:it.start, partStart:c.partStart, partEnd:c.partEnd, turn:false}; }
+    const npi=(c.pi+1)%DAYPARTS.length, ntl=timeline(npi, c.partEnd);
+    return {pi:npi, k:0, i:ntl[0].i, start:c.partEnd, partStart:c.partEnd, partEnd:c.partEnd+DAYPARTS[npi].len, turn:true};
   }
+  function nextTrack(c){ return stepNext(c).i; }
   function buildDayparts(p){
     let list=Array.isArray(p.dayparts)?p.dayparts.slice():[];
     const valid=d=>Number.isFinite(d.from)&&Number.isFinite(d.to)&&d.from!==d.to
@@ -445,6 +477,11 @@
       return {key:d.key, from:d.from, to:d.to, rot:d.rotation, cum, loop:acc,
               len:(d.to>d.from ? d.to-d.from : 24-d.from+d.to)*3600};
     });
+    // spots: se suman al final de P.tracks para usar los mismos índices
+    const sp=p.spots, items=sp && Array.isArray(sp.items) ? sp.items.filter(x=>x && x.file && x.duration>0) : [];
+    SPOT_EVERY = items.length && sp.everyMin>0 ? sp.everyMin*60 : 0;
+    SPOTS = items.map(x=>{ p.tracks.push(Object.assign({}, x, {spot:true})); return p.tracks.length-1; });
+    TL.clear();
   }
   function fmt(s){ s=Math.max(0,Math.floor(s)); return Math.floor(s/60)+":"+String(s%60).padStart(2,"0"); }
   function flash(msg){
@@ -460,9 +497,9 @@
   }));
   const elIdle=()=>els.find(e=>e!==act)||els[0];
 
-  function setNow(t){
-    nowTitle.textContent=t.title; nowArtist.textContent=t.artist;
-    tTotal.textContent=fmt(t.duration);
+  function setNow(x){
+    nowTitle.textContent=x.title; nowArtist.textContent=x.spot ? t("spotTag") : x.artist;
+    tTotal.textContent=fmt(x.duration);
   }
   function fadeStop(el){
     if(fading) clearInterval(fading);
@@ -525,14 +562,8 @@
     items.push({i:cur.i, start:cur.start, pi:cur.pi});
     let guard=0;
     while(items.length<1+NEXT && guard++<100){
-      let tSong=cur.start+P.tracks[cur.i].duration, npi=cur.pi, r;
-      if(tSong>=cur.partEnd-0.001){ tSong=cur.partEnd; npi=(cur.pi+1)%DAYPARTS.length; r=0; }   // corte de tramo
-      else r=(cur.r+1)%DAYPARTS[cur.pi].rot.length;
-      const i=DAYPARTS[npi].rot[r];
-      items.push({i, start:tSong, pi:npi, turn:npi!==cur.pi});
-      cur = npi===cur.pi
-        ? {pi:npi, r, i, start:tSong, partStart:cur.partStart, partEnd:cur.partEnd}
-        : {pi:npi, r, i, start:tSong, partStart:tSong, partEnd:tSong+DAYPARTS[npi].len};
+      cur=stepNext(cur);
+      items.push({i:cur.i, start:cur.start, pi:cur.pi, turn:cur.turn});
     }
     return items;
   }
@@ -553,7 +584,8 @@
         const li=document.createElement("li");
         li.innerHTML=`<span class="time">--:--</span><span class="t"></span><span class="a"></span>`;
         li.querySelector(".t").textContent=src.title;
-        li.querySelector(".a").textContent=src.artist;
+        li.querySelector(".a").textContent=src.spot ? t("spotTag") : src.artist;
+        if(src.spot) li.classList.add("spot");
         li.querySelector(".time").textContent=new Date(it.start*1000).toLocaleTimeString(I18N[lang].locale,{hour:"2-digit",minute:"2-digit"});
         if(n===0) li.classList.add("playing");
         sched.appendChild(li);
