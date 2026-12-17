@@ -191,7 +191,7 @@
 <div id="tunein">
   <div class="tune-card">
     <div class="monogram">LR</div>
-    <h1>Luz <em>Romántica</em></h1>
+    <h1 data-i18n-html="stationNameHtml">Luz <em>Romántica</em></h1>
     <p class="tag" data-i18n="tuneTag">emisión continua · la misma onda para todos</p>
     <div class="vignette" aria-hidden="true">
       <svg viewBox="0 0 320 170" fill="none">
@@ -244,7 +244,7 @@
         <path d="M10.5 5.6A9 9 0 0 1 21.5 5.6" stroke="#e26d84" stroke-width="1.6" stroke-linecap="round"/>
         <path d="M7.4 2.8A17 17 0 0 1 24.6 2.8" stroke="#e26d84" stroke-width="1.3" stroke-linecap="round" opacity=".55"/>
       </svg></span>
-      <h1>Luz <em>Romántica</em></h1>
+      <h1 data-i18n-html="stationNameHtml">Luz <em>Romántica</em></h1>
       <span class="tag" data-i18n="brandTag">24 h · sin parar</span>
     </div>
     <div class="chips">
@@ -306,7 +306,7 @@
         <circle cx="167.5" cy="15" r="1.4" fill="#d9a75f" opacity=".7"/>
       </svg>
     </div>
-    <div class="rr">Luz Romántica</div>
+    <div class="rr" data-i18n="stationName">Luz Romántica</div>
     <p data-i18n="foot1">La emisora que no duerme · emisión continua desde la madrugada del tiempo</p>
     <p data-i18n="foot2">La programación se calcula con el reloj universal (UTC): cada oyente escucha el mismo segundo de la misma canción.</p>
   </footer>
@@ -334,6 +334,7 @@
   const I18N={
     es:{
       locale:"es-ES", langAria:"Idioma",
+      stationName:"Luz Romántica", stationNameHtml:"Luz <em>Romántica</em>",
       docTitle:"Luz Romántica — emisión continua, sincronizada para todos",
       metaDesc:"Una emisora que nunca duerme: música romántica e instrumental emitida en directo y sincronizada por reloj. Si pausas, al volver la música ya habrá avanzado.",
       tuneTag:"emisión continua · la misma onda para todos",
@@ -361,7 +362,8 @@
     },
     ru:{
       locale:"ru-RU", langAria:"Язык",
-      docTitle:"Luz Romántica — круглосуточный эфир, синхронный для всех",
+      stationName:"Романтический свет", stationNameHtml:"Романтический <em>свет</em>",
+      docTitle:"Романтический свет — круглосуточный эфир, синхронный для всех",
       metaDesc:"Радиостанция, которая никогда не умолкает: романтическая музыка в прямом эфире, синхронизированная по часам. Поставили паузу? Вернувшись, вы продолжите с той самой минуты, которая звучит сейчас.",
       tuneTag:"круглосуточный эфир · одна волна для всех",
       btnTune:"Слушать прямой эфир",
