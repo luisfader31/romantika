@@ -45,7 +45,7 @@ La interfaz está disponible en **español, русский, italiano e English**
 4. Mete su número en la `rotation` del tramo donde quieras que suene (mañana, tarde, anochecer o noche).
 5. Commit y push: en el siguiente bucle suena para todos.
 
-La parrilla actual son las 15 piezas de la casa, repartidas por tramos del día. Para añadir más o cambiar de tramo una canción, sigue los pasos de arriba.
+La parrilla actual son 93 piezas: las 15 de la casa y 78 canciones románticas, lentas y suaves, de los otros discos de Luis Fader (40 de ellas de Luis Fader Música). Las 78 no se copian: `file` apunta directo al MP3 en el sitio donde ya está publicado (`https://luisfader.github.io/...`), así la emisora no ocupa más espacio. En cada tramo la canción de la casa sigue abriendo y se alterna con las nuevas. Para añadir más o cambiar de tramo una canción, sigue los pasos de arriba.
 
 ---
 
