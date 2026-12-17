@@ -91,6 +91,474 @@
       "title": "La encantadora",
       "artist": "—",
       "duration": 150.63
+    },
+    {
+      "file": "https://luisfader.github.io/radiofader/audio/music/es/perdido-en-tu-mirada.mp3",
+      "title": "Perdido en tu mirada",
+      "artist": "Luis Fader",
+      "duration": 148.87
+    },
+    {
+      "file": "https://luisfader.github.io/luisfadermusica/audio/volny-v-chetyre-ruki/08-bol-i-lyubov-vo-mne-fortepiano.mp3",
+      "title": "Боль и любовь во мне (фортепиано)",
+      "artist": "Luis Fader",
+      "duration": 163.6
+    },
+    {
+      "file": "https://luisfader.github.io/luisfadermusica/audio/volny-v-chetyre-ruki/06-v-chetyre-ruki-fortepiano.mp3",
+      "title": "В четыре руки (фортепиано)",
+      "artist": "Luis Fader",
+      "duration": 161.25
+    },
+    {
+      "file": "https://luisfader.github.io/radiofader/audio/music/ru/snezhnoe-serdce.mp3",
+      "title": "Снежное сердце",
+      "artist": "Luis Fader",
+      "duration": 169.51
+    },
+    {
+      "file": "https://luisfader.github.io/luisfadermusica/audio/zvezdnyj/zvyozdnaya-lyubov.mp3",
+      "title": "Звёздная любовь",
+      "artist": "Luis Fader",
+      "duration": 144.36
+    },
+    {
+      "file": "https://luisfader.github.io/radiofader/audio/music/es/eterno.mp3",
+      "title": "Eterno",
+      "artist": "Luis Fader",
+      "duration": 189.91
+    },
+    {
+      "file": "https://luisfader.github.io/luisfadermusica/audio/predchuvstvie/obyatiya-dush.mp3",
+      "title": "Объятия душ",
+      "artist": "Luis Fader",
+      "duration": 291.0
+    },
+    {
+      "file": "https://luisfader.github.io/misteriofader/audio/17-en-la-cumbre-de-tu-amor.mp3",
+      "title": "En la cumbre de tu amor",
+      "artist": "Luis Fader",
+      "duration": 173.16
+    },
+    {
+      "file": "https://luisfader.github.io/radiofader/audio/music/es/labios-de-poesia.mp3",
+      "title": "Labios de poesía",
+      "artist": "Luis Fader",
+      "duration": 188.59
+    },
+    {
+      "file": "https://luisfader.github.io/radiofader/audio/music/es/besos-secretos.mp3",
+      "title": "Besos secretos",
+      "artist": "Luis Fader",
+      "duration": 193.68
+    },
+    {
+      "file": "https://luisfader.github.io/radiofader/audio/music/fr/lune-doree.mp3",
+      "title": "Lune dorée",
+      "artist": "Luis Fader",
+      "duration": 207.72
+    },
+    {
+      "file": "https://luisfader.github.io/radiofader/audio/music/es/eres-mi-luz.mp3",
+      "title": "Eres mi luz",
+      "artist": "Luis Fader",
+      "duration": 176.18
+    },
+    {
+      "file": "https://luisfader.github.io/radiofader/audio/music/it/penso-a-te.mp3",
+      "title": "Penso a te",
+      "artist": "Luis Fader",
+      "duration": 201.69
+    },
+    {
+      "file": "https://luisfader.github.io/mascheradivenezia/audio/06-baci-fantasma.mp3",
+      "title": "Baci fantasma",
+      "artist": "Luis Fader",
+      "duration": 215.04
+    },
+    {
+      "file": "https://luisfader.github.io/radiofader/audio/music/es/amor-sin-limites.mp3",
+      "title": "Amor sin límites",
+      "artist": "Luis Fader",
+      "duration": 182.76
+    },
+    {
+      "file": "https://luisfader.github.io/radiofader/audio/music/it/il-mistero-del-nostro-amore.mp3",
+      "title": "Il mistero del nostro amore",
+      "artist": "Luis Fader",
+      "duration": 239.66
+    },
+    {
+      "file": "https://luisfader.github.io/radiofader/audio/music/en/let-me-dream.mp3",
+      "title": "Let me dream",
+      "artist": "Luis Fader",
+      "duration": 177.79
+    },
+    {
+      "file": "https://luisfader.github.io/animaitaliana/assets/audio/onde-amore.mp3",
+      "title": "Onde d'amore",
+      "artist": "Luis Fader",
+      "duration": 188.42
+    },
+    {
+      "file": "https://luisfader.github.io/radiofader/audio/music/es/locos-de-amor.mp3",
+      "title": "Locos de amor",
+      "artist": "Luis Fader",
+      "duration": 166.8
+    },
+    {
+      "file": "https://luisfader.github.io/radiofader/audio/music/es/los-cisnes-enamorados.mp3",
+      "title": "Los cisnes enamorados",
+      "artist": "Luis Fader",
+      "duration": 240.0
+    },
+    {
+      "file": "https://luisfader.github.io/radiofader/audio/music/es/corazon-de-invierno.mp3",
+      "title": "Corazón de invierno",
+      "artist": "Luis Fader",
+      "duration": 163.8
+    },
+    {
+      "file": "https://luisfader.github.io/mascheradivenezia/audio/11-amare-a-duecento-anni.mp3",
+      "title": "Amare a duecento anni",
+      "artist": "Luis Fader",
+      "duration": 219.67
+    },
+    {
+      "file": "https://luisfader.github.io/radiofader/audio/music/es/te-espero.mp3",
+      "title": "Te espero",
+      "artist": "Luis Fader",
+      "duration": 206.18
+    },
+    {
+      "file": "https://luisfader.github.io/luisfadermusica/audio/volny-lyubvi/abrazos-de-cristal.mp3",
+      "title": "Abrazos de cristal",
+      "artist": "Luis Fader",
+      "duration": 169.82
+    },
+    {
+      "file": "https://luisfader.github.io/radiofader/audio/music/ru/caricias-misteriosas.mp3",
+      "title": "Caricias misteriosas (Таинственные ласки)",
+      "artist": "Luis Fader",
+      "duration": 169.82
+    },
+    {
+      "file": "https://luisfader.github.io/luisfadermusica/audio/predchuvstvie/ty-moya-krepost.mp3",
+      "title": "Ты — моя крепость",
+      "artist": "Luis Fader",
+      "duration": 214.03
+    },
+    {
+      "file": "https://luisfader.github.io/radiofader/audio/music/it/il-volo-del-mio-bacio.mp3",
+      "title": "Il volo del mio bacio",
+      "artist": "Luis Fader",
+      "duration": 153.0
+    },
+    {
+      "file": "https://luisfader.github.io/predchuvstvie/audio/08-divino-encanto.mp3",
+      "title": "Divino encanto",
+      "artist": "Luis Fader",
+      "duration": 212.52
+    },
+    {
+      "file": "https://luisfader.github.io/luisfadermusica/audio/severnaya-lyubov/ugolok-v-tvoyom-serdce.mp3",
+      "title": "Уголок в твоём сердце",
+      "artist": "Luis Fader",
+      "duration": 259.2
+    },
+    {
+      "file": "https://luisfader.github.io/radiofader/audio/music/es/besos-sabor-a-miel.mp3",
+      "title": "Besos sabor a miel",
+      "artist": "Luis Fader",
+      "duration": 156.86
+    },
+    {
+      "file": "https://luisfader.github.io/luisfadermusica/audio/zvezdnyj/zvyozdnye-chuvstva.mp3",
+      "title": "Звёздные чувства",
+      "artist": "Luis Fader",
+      "duration": 211.56
+    },
+    {
+      "file": "https://luisfader.github.io/animaitaliana/assets/audio/tu-sei-mio-segreto.mp3",
+      "title": "Tu sei il mio segreto",
+      "artist": "Luis Fader",
+      "duration": 144.62
+    },
+    {
+      "file": "https://luisfader.github.io/animaitaliana/assets/audio/sei-mia-ispirazione.mp3",
+      "title": "Sei la mia ispirazione",
+      "artist": "Luis Fader",
+      "duration": 239.28
+    },
+    {
+      "file": "https://luisfader.github.io/radiofader/audio/music/fr/tu-es-mon-etoile.mp3",
+      "title": "Tu es mon étoile",
+      "artist": "Luis Fader",
+      "duration": 217.92
+    },
+    {
+      "file": "https://luisfader.github.io/misteriofader/audio/03-amor.mp3",
+      "title": "Amor",
+      "artist": "Luis Fader",
+      "duration": 186.84
+    },
+    {
+      "file": "https://luisfader.github.io/radiofader/audio/music/ru/ryadom-s-toboj.mp3",
+      "title": "Рядом с тобой",
+      "artist": "Luis Fader",
+      "duration": 208.8
+    },
+    {
+      "file": "https://luisfader.github.io/radiofader/audio/music/es/tiernos-sentimientos.mp3",
+      "title": "Tiernos sentimientos",
+      "artist": "Luis Fader",
+      "duration": 217.32
+    },
+    {
+      "file": "https://luisfader.github.io/radiofader/audio/music/it/dolce-capriccio.mp3",
+      "title": "Dolce capriccio",
+      "artist": "Luis Fader",
+      "duration": 208.56
+    },
+    {
+      "file": "https://luisfader.github.io/luisfadermusica/audio/zhenshchina-iz-lepestkov/01-zhenshchina-iz-lepestkov.mp3",
+      "title": "Женщина из лепестков",
+      "artist": "Luis Fader",
+      "duration": 163.39
+    },
+    {
+      "file": "https://luisfader.github.io/luisfadermusica/audio/volny-gorod-bez-ulybok/07-podarok.mp3",
+      "title": "Подарок",
+      "artist": "Luis Fader",
+      "duration": 165.0
+    },
+    {
+      "file": "https://luisfader.github.io/luisfadermusica/audio/predchuvstvie/strasti.mp3",
+      "title": "Страсти",
+      "artist": "Luis Fader",
+      "duration": 172.83
+    },
+    {
+      "file": "https://luisfader.github.io/luisfadermusica/audio/ondasdeamor/lo-que-no-pudo-ser.mp3",
+      "title": "Lo que no pudo ser",
+      "artist": "Luis Fader",
+      "duration": 234.98
+    },
+    {
+      "file": "https://luisfader.github.io/luisfadermusica/audio/ondasdeamor/snova-osen.mp3",
+      "title": "Снова осень",
+      "artist": "Luis Fader",
+      "duration": 191.28
+    },
+    {
+      "file": "https://luisfader.github.io/luisfadermusica/audio/zvezdnyj/khrustalnye-sny.mp3",
+      "title": "Хрустальные сны",
+      "artist": "Luis Fader",
+      "duration": 228.84
+    },
+    {
+      "file": "https://luisfader.github.io/luisfadermusica/audio/volny-lyubvi/noche-profunda.mp3",
+      "title": "Noche profunda",
+      "artist": "Luis Fader",
+      "duration": 264.98
+    },
+    {
+      "file": "https://luisfader.github.io/luisfadermusica/audio/tiamoinsilenzio/lamore-rimbomba-nel-tempo.mp3",
+      "title": "L'amore rimbomba nel tempo",
+      "artist": "Luis Fader",
+      "duration": 243.19
+    },
+    {
+      "file": "https://luisfader.github.io/luisfadermusica/audio/rezonans/rezonans-lyubvi.mp3",
+      "title": "Резонанс любви",
+      "artist": "Luis Fader",
+      "duration": 176.71
+    },
+    {
+      "file": "https://luisfader.github.io/luisfadermusica/audio/dikij-chas-duhi-gor/10-shta-je-ljubav.mp3",
+      "title": "Шта је љубав",
+      "artist": "Luis Fader",
+      "duration": 171.62
+    },
+    {
+      "file": "https://luisfader.github.io/luisfadermusica/audio/dikij-chas/01-moja-tajna.mp3",
+      "title": "Моја тајна",
+      "artist": "Luis Fader",
+      "duration": 159.62
+    },
+    {
+      "file": "https://luisfader.github.io/luisfadermusica/audio/volny-lyubvi/misterio-en-tus-lagrimas.mp3",
+      "title": "Misterio en tus lágrimas",
+      "artist": "Luis Fader",
+      "duration": 189.02
+    },
+    {
+      "file": "https://luisfader.github.io/luisfadermusica/audio/venecianskaya-maska/06-amore-lunare.mp3",
+      "title": "Amore lunare",
+      "artist": "Luis Fader",
+      "duration": 162.72
+    },
+    {
+      "file": "https://luisfader.github.io/luisfadermusica/audio/volny-v-chetyre-ruki/07-bol-i-lyubov-vo-mne.mp3",
+      "title": "Боль и любовь во мне",
+      "artist": "Luis Fader",
+      "duration": 204.02
+    },
+    {
+      "file": "https://luisfader.github.io/luisfadermusica/audio/dikij-chas-duhi-gor/06-krasivoe-probuzhdenie.mp3",
+      "title": "Красивое пробуждение",
+      "artist": "Luis Fader",
+      "duration": 187.8
+    },
+    {
+      "file": "https://luisfader.github.io/luisfadermusica/audio/volny-gorod-bez-ulybok/08-ya-tvoya.mp3",
+      "title": "Я твоя",
+      "artist": "Luis Fader",
+      "duration": 256.82
+    },
+    {
+      "file": "https://luisfader.github.io/luisfadermusica/audio/dikij-chas/05-ti-si-moj-vetar.mp3",
+      "title": "Ти си мој ветар",
+      "artist": "Luis Fader",
+      "duration": 146.04
+    },
+    {
+      "file": "https://luisfader.github.io/luisfadermusica/audio/dikij-chas/02-ljubav-i-bol.mp3",
+      "title": "Љубав и бол",
+      "artist": "Luis Fader",
+      "duration": 162.02
+    },
+    {
+      "file": "https://luisfader.github.io/luisfadermusica/audio/venecianskaya-maska/16-il-mistero-piu-grande-lei.mp3",
+      "title": "Il mistero più grande (lei)",
+      "artist": "Luis Fader",
+      "duration": 259.56
+    },
+    {
+      "file": "https://luisfader.github.io/luisfadermusica/audio/volny-narisovannyj-mir/07-skazhite-ej.mp3",
+      "title": "Скажите ей",
+      "artist": "Luis Fader",
+      "duration": 251.23
+    },
+    {
+      "file": "https://luisfader.github.io/luisfadermusica/audio/volny-v-chetyre-ruki/10-tajna-tvoih-not.mp3",
+      "title": "Тайна твоих нот",
+      "artist": "Luis Fader",
+      "duration": 224.42
+    },
+    {
+      "file": "https://luisfader.github.io/luisfadermusica/audio/dikij-chas-duhi-gor/09-vetar-i-ljubav.mp3",
+      "title": "Ветар и љубав",
+      "artist": "Luis Fader",
+      "duration": 201.74
+    },
+    {
+      "file": "https://luisfader.github.io/luisfadermusica/audio/amanfromthefuture/come-with-me-to-the-future-baby.mp3",
+      "title": "Come with me to the future, baby!",
+      "artist": "Luis Fader",
+      "duration": 207.24
+    },
+    {
+      "file": "https://luisfader.github.io/luisfadermusica/audio/venecianskaya-maska/15-il-mistero-piu-grande.mp3",
+      "title": "Il mistero più grande",
+      "artist": "Luis Fader",
+      "duration": 259.94
+    },
+    {
+      "file": "https://luisfader.github.io/luisfadermusica/audio/dikij-chas/06-kad-me-pogledas.mp3",
+      "title": "Kad me pogledaš",
+      "artist": "Luis Fader",
+      "duration": 196.1
+    },
+    {
+      "file": "https://luisfader.github.io/luisfadermusica/audio/ondasdeamor/en-medio-de-la-tormenta.mp3",
+      "title": "En medio de la tormenta",
+      "artist": "Luis Fader",
+      "duration": 207.24
+    },
+    {
+      "file": "https://luisfader.github.io/luisfadermusica/audio/ondasdeamor/caricias.mp3",
+      "title": "Caricias",
+      "artist": "Luis Fader",
+      "duration": 219.43
+    },
+    {
+      "file": "https://luisfader.github.io/luisfadermusica/audio/ondasdeamor/te-conozco-de-antes.mp3",
+      "title": "Te conozco de antes",
+      "artist": "Luis Fader",
+      "duration": 192.0
+    },
+    {
+      "file": "https://luisfader.github.io/luisfadermusica/audio/dikij-chas-tajna-piramid/01-epicheskij-poceluj.mp3",
+      "title": "Эпический поцелуй",
+      "artist": "Luis Fader",
+      "duration": 213.55
+    },
+    {
+      "file": "https://luisfader.github.io/luisfadermusica/audio/tiamoinsilenzio/dal-finestrino.mp3",
+      "title": "Dal finestrino",
+      "artist": "Luis Fader",
+      "duration": 258.07
+    },
+    {
+      "file": "https://luisfader.github.io/luisfadermusica/audio/mashina-snov/01-ya-vizhu-tebya-vo-sne.mp3",
+      "title": "Я вижу тебя во сне",
+      "artist": "Luis Fader",
+      "duration": 198.02
+    },
+    {
+      "file": "https://luisfader.github.io/luisfadermusica/audio/volny-gorod-bez-ulybok/09-odnazhdy-my-poedem-k-moryu.mp3",
+      "title": "Однажды мы поедем к морю",
+      "artist": "Luis Fader",
+      "duration": 204.84
+    },
+    {
+      "file": "https://luisfader.github.io/luisfadermusica/audio/volny-v-chetyre-ruki/11-odna-stroka.mp3",
+      "title": "Одна строка",
+      "artist": "Luis Fader",
+      "duration": 262.44
+    },
+    {
+      "file": "https://luisfader.github.io/luisfadermusica/audio/ondasdeamor/olvidar.mp3",
+      "title": "Olvidar",
+      "artist": "Luis Fader",
+      "duration": 231.24
+    },
+    {
+      "file": "https://luisfader.github.io/luisfadermusica/audio/volny-pautina-razocharovaniya/05-za-chto-ya-lyublyu-tebya.mp3",
+      "title": "За что я люблю тебя",
+      "artist": "Luis Fader",
+      "duration": 180.02
+    },
+    {
+      "file": "https://luisfader.github.io/luisfadermusica/audio/venecianskaya-maska/15-duecento-inverni-e-unestate.mp3",
+      "title": "Duecento inverni e un'estate",
+      "artist": "Luis Fader",
+      "duration": 264.02
+    },
+    {
+      "file": "https://luisfader.github.io/luisfadermusica/audio/volny-v-chetyre-ruki/09-nashi-mgnoveniya-final.mp3",
+      "title": "Наши мгновения",
+      "artist": "Luis Fader",
+      "duration": 165.6
+    },
+    {
+      "file": "https://luisfader.github.io/luisfadermusica/audio/volny-v-chetyre-ruki/01-v-chetyre-ruki.mp3",
+      "title": "В четыре руки",
+      "artist": "Luis Fader",
+      "duration": 213.84
+    },
+    {
+      "file": "https://luisfader.github.io/luisfadermusica/audio/tiamoinsilenzio/ti-amo-in-silenzio.mp3",
+      "title": "Ti amo in silenzio",
+      "artist": "Luis Fader",
+      "duration": 193.58
+    },
+    {
+      "file": "https://luisfader.github.io/luisfadermusica/audio/rezonans/ya-po-tebe-skuchayu.mp3",
+      "title": "Я по тебе скучаю",
+      "artist": "Luis Fader",
+      "duration": 232.05
     }
   ],
   "dayparts": [
@@ -99,28 +567,28 @@
       "name": "mañana",
       "from": 6,
       "to": 12,
-      "rotation": [6, 8, 11, 4, 9, 13]
+      "rotation": [6, 18, 22, 26, 8, 31, 35, 38, 11, 43, 47, 49, 4, 54, 57, 67, 9, 82, 84, 87, 13, 88, 89]
     },
     {
       "key": "t",
       "name": "tarde",
       "from": 12,
       "to": 18,
-      "rotation": [1, 9, 13, 4, 14, 2]
+      "rotation": [1, 27, 29, 32, 33, 9, 34, 40, 41, 46, 13, 50, 52, 60, 62, 4, 69, 74, 75, 76, 14, 77, 78, 80, 90, 2]
     },
     {
       "key": "v",
       "name": "anochecer",
       "from": 18,
       "to": 21,
-      "rotation": [3, 10, 14, 13, 2]
+      "rotation": [3, 20, 23, 30, 36, 10, 37, 42, 44, 51, 14, 55, 61, 66, 68, 13, 70, 71, 81, 85, 2, 86, 91]
     },
     {
       "key": "n",
       "name": "noche",
       "from": 21,
       "to": 6,
-      "rotation": [5, 0, 7, 12, 3, 10, 11, 8]
+      "rotation": [5, 15, 16, 17, 0, 19, 21, 24, 7, 25, 28, 39, 12, 45, 48, 53, 3, 56, 58, 59, 10, 63, 64, 65, 11, 72, 73, 79, 8, 83, 92]
     }
   ],
   "spots": {
