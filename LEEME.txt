@@ -33,7 +33,8 @@ LA PARRILLA SIGUE EL DÍA (horario UTC de la emisora)
     solo suenan de noche.
   · En la página, la programación muestra la pieza en el aire y las
     cinco próximas con su hora exacta; cuando la ventana cruza una
-    frontera de tramo, aparece el nombre del tramo (mañana, tarde…).
+    frontera de tramo, aparece el nombre del tramo (mañana, tarde…)
+    con su dibujo propio.
   · Para reasignar una canción a otro tramo: en playlist.json, mueve
     su número de la lista "rotation" de un daypart a otro (los
     números son posiciones dentro de "tracks", empezando por 0; una
@@ -76,6 +77,19 @@ IDIOMAS (español · русский · italiano · English)
   · La música y la sincronía son idénticas en los cuatro idiomas:
     solo cambia el texto. El nombre de la emisora, "Luz Romántica",
     se mantiene como marca en todos ellos.
+
+LOS DIBUJOS (el arte romántico de la emisora)
+  · Todo el arte es SVG dibujado a mano, dentro del propio index.html:
+    sin imágenes externas y con los colores del tema (oro, rosa, crema).
+  · La portada de "Sintonizar" lleva la escena emblemática: una pareja
+    bailando abrazada bajo la luna creciente, entre estrellas, notas
+    musicales y un corazón sobre las cabezas.
+  · La cabecera luce el sello de la emisora: un corazón que emite ondas
+    de radio; el vinilo de "ahora suena" está etiquetado "LR".
+  · En la programación, cada tramo tiene su dibujo junto al nombre:
+    amanecer, sol, anochecer y luna con estrella.
+  · El pie cierra con un rulo de caligrafía y un corazón, y sobre la
+    página flotan seis puntos bokeh rosados.
 
 PUBLICAR LA RADIO (GitHub Pages)
   1. En este repositorio: Settings -> Pages.
