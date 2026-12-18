@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="es">
+<html lang="ru">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Luz Romántica — emisión continua, sincronizada para todos</title>
-<meta name="description" content="Una emisora que nunca duerme: música romántica e instrumental emitida en directo y sincronizada por reloj. Si pausas, al volver la música ya habrá avanzado.">
+<title>Романтический свет — круглосуточный эфир, синхронный для всех</title>
+<meta name="description" content="Радиостанция, которая никогда не умолкает: романтическая музыка в прямом эфире, синхронизированная по часам. Поставили паузу? Вернувшись, вы продолжите с той самой минуты, которая звучит сейчас.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 21s-8-5.5-8-11a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 5.5-8 11-8 11z' fill='%23d9a75f'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -190,9 +190,9 @@
 <div class="dot" style="left:90%;top:36%;width:110px;height:110px;animation-delay:-6s"></div>
 <div id="tunein">
   <div class="tune-card">
-    <div class="monogram">LR</div>
-    <h1 data-i18n-html="stationNameHtml">Luz <em>Romántica</em></h1>
-    <p class="tag" data-i18n="tuneTag">emisión continua · la misma onda para todos</p>
+    <div class="monogram" data-i18n="monogram">РС</div>
+    <h1 data-i18n-html="stationNameHtml">Романтический <em>свет</em></h1>
+    <p class="tag" data-i18n="tuneTag">круглосуточный эфир · одна волна для всех</p>
     <div class="vignette" aria-hidden="true">
       <svg viewBox="0 0 320 170" fill="none">
         <circle cx="40" cy="42" r="33" fill="#d9a75f" opacity=".07"/>
@@ -228,11 +228,8 @@
         <path d="M157 71Q168 65 177 67" stroke="#d9a75f" stroke-width="1.7" stroke-linecap="round"/>
       </svg>
     </div>
-    <button id="btn-tune" data-i18n="btnTune">Sintonizar el directo</button>
-    <p class="hint" data-i18n-html="tuneHint">Esto no es una lista de reproducción: es una emisora que nunca duerme.
-      Todos los oyentes escuchan <b>el mismo segundo de la misma canción</b>.
-      Si pausas y vuelves, la música ya habrá avanzado — te reconectas al minuto exacto
-      en el que va el mundo.</p>
+    <button id="btn-tune" data-i18n="btnTune">Слушать прямой эфир</button>
+    <p class="hint" data-i18n-html="tuneHint">Это не плейлист: это радиостанция, которая никогда не умолкает. Все слушатели слышат <b>одну и ту же секунду одной и той же песни</b>. Если вы поставили паузу и вернулись — музыка уже ушла вперёд: вы подключаетесь к той самой минуте, которая звучит сейчас.</p>
   </div>
 </div>
 
@@ -244,11 +241,11 @@
         <path d="M10.5 5.6A9 9 0 0 1 21.5 5.6" stroke="#e26d84" stroke-width="1.6" stroke-linecap="round"/>
         <path d="M7.4 2.8A17 17 0 0 1 24.6 2.8" stroke="#e26d84" stroke-width="1.3" stroke-linecap="round" opacity=".55"/>
       </svg></span>
-      <h1 data-i18n-html="stationNameHtml">Luz <em>Romántica</em></h1>
-      <span class="tag" data-i18n="brandTag">24 h · sin parar</span>
+      <h1 data-i18n-html="stationNameHtml">Романтический <em>свет</em></h1>
+      <span class="tag" data-i18n="brandTag">24 ч · без остановок</span>
     </div>
     <div class="chips">
-      <span class="chip"><span class="live-dot"></span> <span data-i18n="onAirChip">en directo</span></span>
+      <span class="chip"><span class="live-dot"></span> <span data-i18n="onAirChip">прямой эфир</span></span>
       <span class="chip" id="clock">--:--:--</span>
     </div>
     <nav class="langbar" id="langbar" aria-label="Idioma">
@@ -266,12 +263,12 @@
   <section class="now-card">
     <div class="vinyl" id="vinyl"><span class="hole"></span></div>
     <div class="now-info">
-      <span class="onair" data-i18n="onair">suena ahora en la emisora</span>
+      <span class="onair" data-i18n="onair">сейчас в эфире</span>
       <div id="now-title">—</div>
       <div id="now-artist">—</div>
       <div class="progress"><i id="prog"></i></div>
       <div class="times"><span id="t-cur">0:00</span><span id="t-total">0:00</span></div>
-      <p class="sync-note" data-i18n-html="syncNote">Sincronizado por reloj universal: <b>todos escuchan lo mismo, al mismo tiempo</b>.</p>
+      <p class="sync-note" data-i18n-html="syncNote">Синхронизация по универсальным часам: <b>все слушают одно и то же, одновременно</b>.</p>
     </div>
   </section>
 
@@ -279,21 +276,21 @@
     <button class="btn-main" id="btn-play" title="Reproducir o pausar" data-i18n-title="playTitle">
       <svg id="ic-play" width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
       <svg id="ic-pause" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" style="display:none"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
-      <span id="btn-play-txt" data-i18n="btnJoin">Unirme al directo</span>
+      <span id="btn-play-txt" data-i18n="btnJoin">Подключиться к эфиру</span>
     </button>
-    <button class="btn-ghost" id="btn-live" data-i18n="btnBackLive" hidden>Volver al directo</button>
+    <button class="btn-ghost" id="btn-live" data-i18n="btnBackLive" hidden>Вернуться в эфир</button>
     <div class="vol">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M3 10v4h4l5 5V5L7 10H3zm13.5 2a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg>
       <input type="range" id="vol" min="0" max="100" value="80" aria-label="Volumen" data-i18n-aria="volAria">
     </div>
-    <div id="status" data-i18n="loading">Cargando la programación…</div>
+    <div id="status" data-i18n="loading">Загружаем программу…</div>
   </div>
 
   <section class="card">
-    <h2 data-i18n="schedTitle">Programación</h2>
-    <p class="card-sub" data-i18n="schedSub">La pieza en el aire y las cinco próximas, con la hora exacta a la que sonarán.</p>
+    <h2 data-i18n="schedTitle">Программа</h2>
+    <p class="card-sub" data-i18n="schedSub">Композиция в эфире и следующие пять — с точным временем, когда они прозвучат.</p>
     <ul class="sched" id="sched"></ul>
-    <p class="note" data-i18n="daypartNote">La parrilla acompaña el día (reloj UTC de la emisora): los temas de noche suenan de 21:00 a 06:00 y los de despertar, por la mañana.</p>
+    <p class="note" data-i18n="daypartNote">Программа следует за сутками (по часам станции, UTC): ночные композиции звучат с 21:00 до 06:00, а пробуждающие — утром.</p>
   </section>
 
   <footer>
@@ -306,9 +303,9 @@
         <circle cx="167.5" cy="15" r="1.4" fill="#d9a75f" opacity=".7"/>
       </svg>
     </div>
-    <div class="rr" data-i18n="stationName">Luz Romántica</div>
-    <p data-i18n="foot1">La emisora que no duerme · emisión continua desde la madrugada del tiempo</p>
-    <p data-i18n="foot2">La programación se calcula con el reloj universal (UTC): cada oyente escucha el mismo segundo de la misma canción.</p>
+    <div class="rr" data-i18n="stationName">Романтический свет</div>
+    <p data-i18n="foot1">Радиостанция, которая не спит · непрерывное вещание с начала времён</p>
+    <p data-i18n="foot2">Программа рассчитывается по универсальным часам (UTC): каждый слушатель слышит одну и ту же секунду одной и той же песни.</p>
   </footer>
 </div>
 <div id="flash"></div>
@@ -333,7 +330,7 @@
   /* ---------- idiomas (i18n) ---------- */
   const I18N={
     es:{
-      locale:"es-ES", langAria:"Idioma",
+      monogram:"LR", locale:"es-ES", langAria:"Idioma",
       stationName:"Luz Romántica", stationNameHtml:"Luz <em>Romántica</em>",
       docTitle:"Luz Romántica — emisión continua, sincronizada para todos",
       metaDesc:"Una emisora que nunca duerme: música romántica e instrumental emitida en directo y sincronizada por reloj. Si pausas, al volver la música ya habrá avanzado.",
@@ -361,7 +358,7 @@
       foot2:"La programación se calcula con el reloj universal (UTC): cada oyente escucha el mismo segundo de la misma canción."
     },
     ru:{
-      locale:"ru-RU", langAria:"Язык",
+      monogram:"РС", locale:"ru-RU", langAria:"Язык",
       stationName:"Романтический свет", stationNameHtml:"Романтический <em>свет</em>",
       docTitle:"Романтический свет — круглосуточный эфир, синхронный для всех",
       metaDesc:"Радиостанция, которая никогда не умолкает: романтическая музыка в прямом эфире, синхронизированная по часам. Поставили паузу? Вернувшись, вы продолжите с той самой минуты, которая звучит сейчас.",
@@ -389,8 +386,9 @@
       foot2:"Программа рассчитывается по универсальным часам (UTC): каждый слушатель слышит одну и ту же секунду одной и той же песни."
     },
     it:{
-      locale:"it-IT", langAria:"Lingua",
-      docTitle:"Luz Romántica — trasmissione continua, sincronizzata per tutti",
+      monogram:"LR", locale:"it-IT", langAria:"Lingua",
+      stationName:"Luce romantica", stationNameHtml:"Luce <em>romantica</em>",
+      docTitle:"Luce romantica — trasmissione continua, sincronizzata per tutti",
       metaDesc:"Un'emittente che non dorme mai: musica romantica e strumentale trasmessa in diretta e sincronizzata con l'orologio. Se metti in pausa, al tuo ritorno la musica sarà già andata avanti.",
       tuneTag:"trasmissione continua · la stessa onda per tutti",
       btnTune:"Sintonizzati sul diretto",
@@ -416,8 +414,9 @@
       foot2:"La programmazione è calcolata con l'orologio universale (UTC): ogni ascoltatore sente lo stesso secondo dello stesso brano."
     },
     en:{
-      locale:"en-GB", langAria:"Language",
-      docTitle:"Luz Romántica — continuous broadcast, in sync for everyone",
+      monogram:"RL", locale:"en-GB", langAria:"Language",
+      stationName:"Romantic Light", stationNameHtml:"Romantic <em>Light</em>",
+      docTitle:"Romantic Light — continuous broadcast, in sync for everyone",
       metaDesc:"A station that never sleeps: romantic and instrumental music broadcast live and synced by clock. Pause and come back — the music will have moved on.",
       tuneTag:"continuous broadcast · the same wave for everyone",
       btnTune:"Tune in live",
@@ -444,12 +443,12 @@
     }
   };
   const LANGS=Object.keys(I18N);
-  let lang="es";
+  let lang="ru";
   (function(){
-    const saved=localStorage.getItem("rr-lang");
-    if(saved && LANGS.indexOf(saved)>=0){ lang=saved; return; }
-    const nav=(navigator.language||"en").slice(0,2).toLowerCase();
-    if(LANGS.indexOf(nav)>=0) lang=nav;
+    try {
+      const saved=localStorage.getItem("rr-lang");
+      if(saved && LANGS.includes(saved)) lang=saved;
+    } catch (_) { /* Russian remains the default if storage is unavailable. */ }
   })();
   function t(k){
     if(I18N[lang] && I18N[lang][k]!==undefined) return I18N[lang][k];
