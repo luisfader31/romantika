@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ru">
+<html lang="ru" data-theme="romantic">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,6 +9,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<script>
+try {
+  const savedTheme = localStorage.getItem('rr-theme');
+  if (['sky','turquoise','romantic','neutral'].includes(savedTheme)) document.documentElement.dataset.theme = savedTheme;
+} catch (_) {}
+</script>
 <style>
   :root{
     --bg0:#150409; --bg1:#2c0a15; --panel:rgba(44,11,22,.66);
@@ -65,20 +71,6 @@
   .now-card{margin-top:26px; display:flex; gap:34px; align-items:center;
     background:var(--panel); border:1px solid rgba(217,167,95,.3); border-radius:22px;
     padding:30px 34px; box-shadow:0 24px 70px rgba(0,0,0,.45); backdrop-filter:blur(6px)}
-  .vinyl{flex:0 0 auto; width:min(240px,56vw); aspect-ratio:1; border-radius:50%; position:relative;
-    background:
-      radial-gradient(circle at 32% 28%, rgba(255,255,255,.09), transparent 42%),
-      repeating-radial-gradient(circle at 50% 50%, #1b0a11 0 2.5px, #26121b 2.5px 5px);
-    box-shadow:0 22px 55px rgba(0,0,0,.6), inset 0 0 46px rgba(0,0,0,.55);
-    will-change:transform}
-  .vinyl::before{content:""; position:absolute; inset:30%; border-radius:50%;
-    background:radial-gradient(circle, #7a1631 0 20%, #561021 70%);
-    border:2px solid rgba(217,167,95,.65); box-shadow:0 0 0 7px rgba(0,0,0,.4)}
-  .vinyl::after{content:"LR"; position:absolute; inset:0; display:grid; place-items:center;
-    font-family:var(--serif); font-style:italic; font-weight:600; font-size:clamp(34px,7vw,52px);
-    color:var(--gold); text-shadow:0 1px 0 rgba(0,0,0,.5)}
-  .vinyl .hole{position:absolute; inset:0; margin:auto; width:9px; height:9px; border-radius:50%;
-    background:#150409; box-shadow:inset 0 0 3px #000}
   .now-info{flex:1; min-width:0}
   .onair{display:inline-flex; align-items:center; gap:8px; font-size:11px; font-weight:700;
     letter-spacing:.2em; text-transform:uppercase; color:var(--rose); margin-bottom:10px}
@@ -179,6 +171,90 @@
     section.card{padding:22px 18px}
   }
   @media (prefers-reduced-motion:reduce){ .dot,.live-dot{animation:none} }
+
+  /* Four complete palettes, shared by the welcome screen and player. */
+  :root{
+    --bg0:#271020; --bg1:#51263e; --panel:#35182b; --gold:#f2b8ca;
+    --gold-soft:#80536b; --cream:#fff0f5; --muted:#d6b3c5;
+    --rose:#ffb4cc; --live:#ff9fba; --wash:#51263e; --surface:#422036;
+    --border:#80536b; --accent-ink:#351025; --shadow:rgba(16,3,12,.25);
+    --card-radius:26px;
+  }
+  :root[data-theme="sky"]{
+    --bg0:#edf6ff; --bg1:#c7e4ff; --panel:#ffffff; --gold:#235d94;
+    --gold-soft:#aac8e1; --cream:#193956; --muted:#48647d;
+    --rose:#315c9b; --live:#247381; --wash:#c7e4ff; --surface:#e2effb;
+    --border:#abc7df; --accent-ink:#ffffff; --shadow:rgba(51,98,143,.12);
+    --card-radius:28px;
+  }
+  :root[data-theme="turquoise"]{
+    --bg0:#e7f6f3; --bg1:#a8e1db; --panel:#f8fffd; --gold:#096864;
+    --gold-soft:#86bcb5; --cream:#164642; --muted:#416d68;
+    --rose:#087572; --live:#087572; --wash:#a8e1db; --surface:#d6eee9;
+    --border:#8ebeb6; --accent-ink:#ffffff; --shadow:rgba(12,104,97,.13);
+    --card-radius:20px;
+  }
+  :root[data-theme="neutral"]{
+    --bg0:#f2f1ee; --bg1:#e2e0db; --panel:#ffffff; --gold:#4e565f;
+    --gold-soft:#bcbfbd; --cream:#292e33; --muted:#5e6368;
+    --rose:#535c65; --live:#4c7063; --wash:#e2e0db; --surface:#eaeae7;
+    --border:#c5c7c4; --accent-ink:#ffffff; --shadow:rgba(30,34,38,.07);
+    --card-radius:12px;
+  }
+  body{background:radial-gradient(ellipse at 50% 0,var(--wash),transparent 65%),var(--bg0)}
+  .dot{background:radial-gradient(circle,var(--wash),transparent 70%);opacity:.28;animation:none}
+  header{border-color:var(--border)}
+  .brand{flex-wrap:wrap;align-items:center}
+  .brand h1{font-size:clamp(26px,4.6vw,42px)}
+  .brand .tag{letter-spacing:.12em}
+  .chip,.langbar{background:var(--surface);border-color:var(--border)}
+  .lang.on,.btn-main,#btn-tune{background:var(--gold);color:var(--accent-ink);box-shadow:0 8px 24px var(--shadow)}
+  .btn-ghost{background:var(--surface);border-color:var(--border)}
+  .btn-ghost:hover{background:var(--panel)}
+  .now-card{display:block;padding:0;overflow:hidden;border-radius:var(--card-radius);
+    border-color:var(--border);box-shadow:0 18px 48px var(--shadow);margin-top:20px}
+  .romantic-scene{margin:0;overflow:hidden;background:var(--surface)}
+  .romantic-scene img{display:block;width:100%;height:auto;aspect-ratio:1672/941;object-fit:contain}
+  .now-info{padding:26px 30px}
+  .progress{background:var(--surface)}
+  .progress i{background:var(--gold);box-shadow:none}
+  section.card{border-color:var(--border);border-radius:var(--card-radius)}
+  .sched li{border-color:var(--border)}
+  .sched li.playing{background:var(--surface);border-color:var(--border)}
+  .note{background:var(--surface);border-color:var(--gold)}
+  #flash{background:var(--panel);border-color:var(--border)}
+  .brand .mark,.monogram{background:var(--surface);border-color:var(--border);box-shadow:none}
+  .mark svg [stroke]:not([stroke="none"]),.vignette svg [stroke]:not([stroke="none"]),
+  .flourish svg [stroke]:not([stroke="none"]){stroke:var(--gold)}
+  #tunein{background:radial-gradient(ellipse at 50% 15%,var(--wash),var(--bg0) 75%)}
+  .tune-card{width:100%;min-width:0}
+  .tune-card h1{font-size:clamp(28px,7vw,54px)}
+  .theme-picker{border:0;min-width:0;margin-top:24px}
+  .theme-picker legend{font-size:12px;letter-spacing:.12em;color:var(--muted);margin-bottom:10px}
+  .theme-options{display:flex;flex-wrap:wrap;gap:8px}
+  .theme-choice{display:inline-flex;align-items:center;gap:9px;padding:10px 14px;min-height:44px;
+    color:var(--cream);background:var(--panel);border:1px solid var(--border);font-size:12px;font-weight:600}
+  .theme-choice[aria-pressed="true"]{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold);background:var(--surface)}
+  button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+  .swatch{width:16px;height:16px;border-radius:50%;border:1px solid rgba(0,0,0,.2);flex:none}
+  .swatch-sky{background:#a6d7ff}.swatch-turquoise{background:#65d2c8}
+  .swatch-romantic{background:#d9759d}.swatch-neutral{background:#bebfba}
+  :root[data-theme="neutral"] .dot{display:none}
+  :root[data-theme="neutral"] .brand h1,:root[data-theme="neutral"] section.card h2{font-style:normal}
+  :root[data-theme="neutral"] .brand h1 em{font-style:normal}
+  @media(max-width:640px){
+    .wrap{padding:20px 16px 40px}
+    .brand{justify-content:center;gap:8px}
+    .brand .tag{width:100%}
+    .chips{flex-wrap:wrap;justify-content:center}
+    .theme-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+    .theme-choice{padding:10px;justify-content:flex-start;font-size:11px;text-align:left}
+    .now-card{padding:0;text-align:left}
+    .now-info{padding:20px}
+    .progress,.times{max-width:none}
+    .controls{gap:12px}
+  }
+
 </style>
 </head>
 <body>
@@ -256,12 +332,23 @@
     </nav>
   </header>
 
-  <figure class="romantic-scene" style="margin:0 0 26px;overflow:hidden;border-radius:22px;border:1px solid rgba(217,167,95,.3)">
-    <img id="romantic-scene" src="art/natasha-andes.webp" alt="Natasha en Mendoza" width="1672" height="941" fetchpriority="high" style="display:block;width:100%;height:auto;aspect-ratio:1672/941;object-fit:contain">
-  </figure>
+  <fieldset class="theme-picker">
+    <legend data-i18n="designLabel">Оформление</legend>
+    <div class="theme-options">
+      <button type="button" class="theme-choice" data-theme-choice="sky" aria-pressed="false"><span class="swatch swatch-sky" aria-hidden="true"></span><span data-i18n="themeSky">Небесный</span></button>
+      <button type="button" class="theme-choice" data-theme-choice="turquoise" aria-pressed="false"><span class="swatch swatch-turquoise" aria-hidden="true"></span><span data-i18n="themeTurquoise">Бирюзовый</span></button>
+      <button type="button" class="theme-choice" data-theme-choice="romantic" aria-pressed="true"><span class="swatch swatch-romantic" aria-hidden="true"></span><span data-i18n="themeRomantic">Очень романтичный</span></button>
+      <button type="button" class="theme-choice" data-theme-choice="neutral" aria-pressed="false"><span class="swatch swatch-neutral" aria-hidden="true"></span><span data-i18n="themeNeutral">Нейтральный</span></button>
+    </div>
+  </fieldset>
+
+
+
 
   <section class="now-card">
-    <div class="vinyl" id="vinyl"><span class="hole"></span></div>
+  <figure class="romantic-scene">
+    <img id="romantic-scene" src="art/natasha-andes.webp" alt="Natasha en Mendoza" width="1672" height="941" fetchpriority="high">
+  </figure>
     <div class="now-info">
       <span class="onair" data-i18n="onair">сейчас в эфире</span>
       <div id="now-title">—</div>
@@ -315,7 +402,7 @@
 (function(){
   "use strict";
   const $ = s => document.querySelector(s);
-  const vinyl=$("#vinyl"), nowTitle=$("#now-title"), nowArtist=$("#now-artist"),
+  const nowTitle=$("#now-title"), nowArtist=$("#now-artist"),
         prog=$("#prog"), tCur=$("#t-cur"), tTotal=$("#t-total"), clock=$("#clock"),
         status=$("#status"), flashEl=$("#flash"), sched=$("#sched"),
         btnPlay=$("#btn-play"), btnPlayTxt=$("#btn-play-txt"), icPlay=$("#ic-play"), icPause=$("#ic-pause"),
@@ -330,6 +417,7 @@
   /* ---------- idiomas (i18n) ---------- */
   const I18N={
     es:{
+      designLabel:"Diseño", themeSky:"Celeste", themeTurquoise:"Turquesa", themeRomantic:"Romantiquísimo", themeNeutral:"Neutral",
       monogram:"LR", locale:"es-ES", langAria:"Idioma",
       stationName:"Luz Romántica", stationNameHtml:"Luz <em>Romántica</em>",
       docTitle:"Luz Romántica — emisión continua, sincronizada para todos",
@@ -358,6 +446,7 @@
       foot2:"La programación se calcula con el reloj universal (UTC): cada oyente escucha el mismo segundo de la misma canción."
     },
     ru:{
+      designLabel:"Оформление", themeSky:"Небесный", themeTurquoise:"Бирюзовый", themeRomantic:"Очень романтичный", themeNeutral:"Нейтральный",
       monogram:"РС", locale:"ru-RU", langAria:"Язык",
       stationName:"Романтический свет", stationNameHtml:"Романтический <em>свет</em>",
       docTitle:"Романтический свет — круглосуточный эфир, синхронный для всех",
@@ -386,6 +475,7 @@
       foot2:"Программа рассчитывается по универсальным часам (UTC): каждый слушатель слышит одну и ту же секунду одной и той же песни."
     },
     it:{
+      designLabel:"Stile", themeSky:"Celeste", themeTurquoise:"Turchese", themeRomantic:"Romanticissimo", themeNeutral:"Neutro",
       monogram:"LR", locale:"it-IT", langAria:"Lingua",
       stationName:"Luce romantica", stationNameHtml:"Luce <em>romantica</em>",
       docTitle:"Luce romantica — trasmissione continua, sincronizzata per tutti",
@@ -414,6 +504,7 @@
       foot2:"La programmazione è calcolata con l'orologio universale (UTC): ogni ascoltatore sente lo stesso secondo dello stesso brano."
     },
     en:{
+      designLabel:"Appearance", themeSky:"Sky blue", themeTurquoise:"Turquoise", themeRomantic:"Very romantic", themeNeutral:"Neutral",
       monogram:"RL", locale:"en-GB", langAria:"Language",
       stationName:"Romantic Light", stationNameHtml:"Romantic <em>Light</em>",
       docTitle:"Romantic Light — continuous broadcast, in sync for everyone",
@@ -694,10 +785,6 @@
     }
     updateNowUI(cur); updateScheduleUI();
   }
-  function frame(){
-    if(P) vinyl.style.transform="rotate("+((programAt(Date.now()/1000).off*6)%360)+"deg)";
-    requestAnimationFrame(frame);
-  }
 
   /* ---------- eventos ---------- */
   btnTune.addEventListener("click", ()=>{ tunein.classList.add("hide"); joinLive(); });
@@ -722,7 +809,6 @@
       buildDayparts(p);
       updatePlayUI();
       setInterval(tick,1000); tick();
-      requestAnimationFrame(frame);
     })
     .catch(()=>{ status.textContent=t("loadErr"); });
   els.forEach(e=>e.volume=volv);
@@ -731,6 +817,22 @@
 </script>
 <script src="switcher.js"></script>
 <script src="scenes.js"></script>
+
+<script>
+(() => {
+  const buttons = [...document.querySelectorAll('[data-theme-choice]')];
+  function applyTheme(theme) {
+    document.documentElement.dataset.theme = theme;
+    buttons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.themeChoice === theme)));
+  }
+  applyTheme(document.documentElement.dataset.theme || 'romantic');
+  buttons.forEach(button => button.addEventListener('click', () => {
+    const theme = button.dataset.themeChoice;
+    applyTheme(theme);
+    try { localStorage.setItem('rr-theme', theme); } catch (_) {}
+  }));
+})();
+</script>
 </body>
 </html>
 
