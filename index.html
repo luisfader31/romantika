@@ -725,6 +725,10 @@ try {
     btnPlayTxt.textContent = playing?t("btnPause"):t("btnJoin");
     btnLive.hidden = !playing;
     status.textContent = P ? (playing ? t("stLive") : t("stPaused")) : t("loading");
+    if(window.LR_PLAYING!==playing){   // aviso para el contador de oyentes (listeners.js)
+      window.LR_PLAYING=playing;
+      window.dispatchEvent(new CustomEvent("lr-playing",{detail:playing}));
+    }
   }
   function updateClock(){ clock.textContent=new Date().toLocaleTimeString(I18N[lang].locale); }
   function updateNowUI(cur){
@@ -834,6 +838,7 @@ try {
 </script>
 <script src="switcher.js"></script>
 <script src="scenes.js"></script>
+<script src="listeners.js"></script>
 
 <script>
 (() => {
