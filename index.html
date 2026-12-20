@@ -264,7 +264,7 @@ try {
 <div class="dot" style="left:10%;top:70%;width:160px;height:160px;animation-delay:-2s"></div>
 <div class="dot" style="left:38%;top:86%;width:180px;height:180px;animation-delay:-10s"></div>
 <div class="dot" style="left:90%;top:36%;width:110px;height:110px;animation-delay:-6s"></div>
-<div id="tunein">
+<div id="tunein" class="hide" hidden>
   <div class="tune-card">
     <div class="monogram" data-i18n="monogram">РС</div>
     <h1 data-i18n-html="stationNameHtml">Романтический <em>свет</em></h1>
@@ -694,7 +694,7 @@ try {
     const start=()=>{
       try{ el.currentTime=off; }catch(_){}
       el.volume=volv;
-      el.play().then(()=>{ playing=true; updatePlayUI(); }).catch(()=>{ showTune(); });
+      el.play().then(()=>{ playing=true; updatePlayUI(); }).catch(()=>{ playing=false; updatePlayUI(); });
       act=el; idx=i; setNow(t);
       if(old && old!==el) fadeStop(old);
     };
@@ -830,6 +830,9 @@ try {
       buildDayparts(p);
       updatePlayUI();
       setInterval(tick,1000); tick();
+      // Sin portada: al entrar se abre el reproductor y se intenta sonar ya.
+      // Si el navegador no deja arrancar solo, queda el botón «Подключиться к эфиру».
+      joinLive();
     })
     .catch(()=>{ status.textContent=t("loadErr"); });
   els.forEach(e=>e.volume=volv);
