@@ -438,7 +438,7 @@ try {
       schedSub:"La pieza en el aire y las cinco próximas, con la hora exacta a la que sonarán.",
       daypartNote:"La parrilla acompaña el día (reloj UTC de la emisora): los temas de noche suenan de 21:00 a 06:00 y los de despertar, por la mañana.",
       partM:"mañana", partT:"tarde", partV:"anochecer", partN:"noche",
-      onAirTag:"en el aire", spotTag:"📻 spot de la emisora",
+      onAirTag:"en el aire", spotTag:"📻 spot de la emisora", premiereTag:"★ ¡ESTRENO!",
       flashErr:"No se pudo cargar una pista — saltando…",
       flashSync:"Resincronizado con el directo",
       loadErr:"No se pudo cargar playlist.json — ¿abres la página desde el servidor?",
@@ -467,7 +467,7 @@ try {
       schedSub:"Композиция в эфире и следующие пять — с точным временем, когда они прозвучат.",
       daypartNote:"Программа следует за сутками (по часам станции, UTC): ночные композиции звучат с 21:00 до 06:00, а пробуждающие — утром.",
       partM:"утро", partT:"день", partV:"вечер", partN:"ночь",
-      onAirTag:"в эфире", spotTag:"📻 позывной станции",
+      onAirTag:"в эфире", spotTag:"📻 позывной станции", premiereTag:"★ ПРЕМЬЕРА!",
       flashErr:"Не удалось загрузить трек — пропускаем…",
       flashSync:"Синхронизировано с эфиром",
       loadErr:"Не удалось загрузить playlist.json — откройте страницу через сервер.",
@@ -496,7 +496,7 @@ try {
       schedSub:"Il brano in onda e i prossimi cinque, con l'ora esatta in cui risuoneranno.",
       daypartNote:"La programmazione segue il giorno (orario UTC della stazione): i brani notturni suonano dalle 21:00 alle 06:00, quelli del risveglio al mattino.",
       partM:"mattina", partT:"pomeriggio", partV:"sera", partN:"notte",
-      onAirTag:"in onda", spotTag:"📻 spot dell'emittente",
+      onAirTag:"in onda", spotTag:"📻 spot dell'emittente", premiereTag:"★ PRIMA ASSOLUTA!",
       flashErr:"Impossibile caricare un brano — passo al successivo…",
       flashSync:"Risincronizzato con il diretto",
       loadErr:"Impossibile caricare playlist.json — apri la pagina tramite un server.",
@@ -525,7 +525,7 @@ try {
       schedSub:"The piece on air and the next five, with the exact time each will play.",
       daypartNote:"The schedule follows the day (station UTC time): night pieces play from 21:00 to 06:00 and waking pieces in the morning.",
       partM:"morning", partT:"afternoon", partV:"evening", partN:"night",
-      onAirTag:"on air", spotTag:"📻 station spot",
+      onAirTag:"on air", spotTag:"📻 station spot", premiereTag:"★ PREMIERE!",
       flashErr:"Couldn't load a track — skipping…",
       flashSync:"Resynced with the live stream",
       loadErr:"Couldn't load playlist.json — open the page from a server.",
@@ -585,7 +585,7 @@ try {
   // justo después de cada marca (:00, :15, :30, :45 en UTC). Rotan en orden según la marca.
   // Cada tramo, al empezar, arma su línea de tiempo fija (canciones de su rotación + spots),
   // igual para todos los oyentes: la sincronía sigue dependiendo solo del reloj.
-  let SPOTS=[], SPOT_EVERY=0;
+  let SPOTS=[], SPOT_EVERY=0, FIXED=[];
   const TL=new Map();
   function timeline(pi, partStart){
     const key=pi+":"+partStart;
@@ -594,7 +594,15 @@ try {
     const d=DAYPARTS[pi], partEnd=partStart+d.len;
     tl=[];
     let t=partStart, r=0, nextMark=SPOT_EVERY ? Math.ceil(partStart/SPOT_EVERY)*SPOT_EVERY : Infinity;
+    const fx=FIXED.filter(f=>f.t>=partStart && f.t<partEnd);
+    let fk=0;
     while(t<partEnd){
+      if(fk<fx.length && t>=fx[fk].t-0.001){   // pieza fija (estreno): entra al terminar el tema en curso
+        tl.push({i:fx[fk].i, start:t});
+        t+=P.tracks[fx[fk].i].duration;
+        fk++;
+        continue;
+      }
       if(t>=nextMark-0.001){
         const q=Math.floor((t+0.001)/SPOT_EVERY);
         const i=SPOTS[q%SPOTS.length];
@@ -644,8 +652,17 @@ try {
     const sp=p.spots, items=sp && Array.isArray(sp.items) ? sp.items.filter(x=>x && x.file && x.duration>0) : [];
     SPOT_EVERY = items.length && sp.everyMin>0 ? sp.everyMin*60 : 0;
     SPOTS = items.map(x=>{ p.tracks.push(Object.assign({}, x, {spot:true})); return p.tracks.length-1; });
+    // piezas fijas (playlist.json → "fixed"): {track, at (fecha ISO), premiere} — p. ej. un estreno a horas puntuales
+    const fxi=p.fixed && Array.isArray(p.fixed.items) ? p.fixed.items : [];
+    FIXED=fxi.filter(x=>x && Number.isInteger(x.track) && x.track>=0 && x.track<p.tracks.length && !isNaN(Date.parse(x.at)))
+      .map(x=>{
+        if(!x.premiere) return {i:x.track, t:Date.parse(x.at)/1000};
+        p.tracks.push(Object.assign({}, p.tracks[x.track], {premiere:true}));
+        return {i:p.tracks.length-1, t:Date.parse(x.at)/1000};
+      }).sort((a,b)=>a.t-b.t);
     TL.clear();
   }
+  function artistOf(x){ return x.spot ? t("spotTag") : (x.premiere ? x.artist+" · "+t("premiereTag") : x.artist); }
   function fmt(s){ s=Math.max(0,Math.floor(s)); return Math.floor(s/60)+":"+String(s%60).padStart(2,"0"); }
   function flash(msg){
     flashEl.textContent=msg; flashEl.classList.add("show");
@@ -661,7 +678,7 @@ try {
   const elIdle=()=>els.find(e=>e!==act)||els[0];
 
   function setNow(x){
-    nowTitle.textContent=x.title; nowArtist.textContent=x.spot ? t("spotTag") : x.artist;
+    nowTitle.textContent=x.title; nowArtist.textContent=artistOf(x);
     tTotal.textContent=fmt(x.duration);
   }
   function fadeStop(el){
@@ -756,7 +773,7 @@ try {
         const li=document.createElement("li");
         li.innerHTML=`<span class="time">--:--</span><span class="t"></span><span class="a"></span>`;
         li.querySelector(".t").textContent=src.title;
-        li.querySelector(".a").textContent=src.spot ? t("spotTag") : src.artist;
+        li.querySelector(".a").textContent=artistOf(src);
         if(src.spot) li.classList.add("spot");
         li.querySelector(".time").textContent=new Date(it.start*1000).toLocaleTimeString(I18N[lang].locale,{hour:"2-digit",minute:"2-digit"});
         if(n===0) li.classList.add("playing");
