@@ -786,7 +786,7 @@
   "fixed": {
     "_note": "daily: canciones a horas fijas todos los días (hora UTC); entran al terminar el tema en curso y no van en ninguna rotation. «Mañana con vos en mis sueños»: tres veces al día (Luis, 2026-12-21).",
     "daily": [
-      { "track": 124, "times": ["06:30", "08:30", "10:30"] }
+      { "track": 124, "times": ["06:30", "12:30", "18:30"] }
     ]
   },
   "spots": {
