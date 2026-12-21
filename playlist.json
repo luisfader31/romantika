@@ -745,6 +745,12 @@
       "title": "La Dama di Velluto",
       "artist": "Luis Fader",
       "duration": 206.78
+    },
+    {
+      "file": "audio/21-manana-con-vos-en-mis-suenos.mp3",
+      "title": "Mañana con vos en mis sueños",
+      "artist": "Luis Fader",
+      "duration": 190.9
     }
   ],
   "dayparts": [
@@ -777,6 +783,12 @@
       "rotation": [5, 15, 16, 17, 0, 19, 21, 24, 7, 25, 28, 39, 12, 45, 48, 53, 3, 56, 58, 59, 10, 63, 64, 65, 11, 72, 73, 79, 8, 83, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 121, 123, 77]
     }
   ],
+  "fixed": {
+    "_note": "daily: canciones a horas fijas todos los días (hora UTC); entran al terminar el tema en curso y no van en ninguna rotation. «Mañana con vos en mis sueños»: tres veces al día (Luis, 2026-12-21).",
+    "daily": [
+      { "track": 124, "times": ["06:30", "08:30", "10:30"] }
+    ]
+  },
   "spots": {
     "_note": "Spots de la emisora cada 15 minutos: entre canciones, justo después de las :00, :15, :30 y :45 (hora UTC), rotando del 1 al 4 (Luis, 2026-12-17).",
     "everyMin": 15,
