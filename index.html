@@ -585,7 +585,7 @@ try {
   // justo después de cada marca (:00, :15, :30, :45 en UTC). Rotan en orden según la marca.
   // Cada tramo, al empezar, arma su línea de tiempo fija (canciones de su rotación + spots),
   // igual para todos los oyentes: la sincronía sigue dependiendo solo del reloj.
-  let SPOTS=[], SPOT_EVERY=0, FIXED=[];
+  let SPOTS=[], SPOT_EVERY=0, FIXED=[], DAILY=[];
   const TL=new Map();
   function timeline(pi, partStart){
     const key=pi+":"+partStart;
@@ -594,7 +594,9 @@ try {
     const d=DAYPARTS[pi], partEnd=partStart+d.len;
     tl=[];
     let t=partStart, r=0, nextMark=SPOT_EVERY ? Math.ceil(partStart/SPOT_EVERY)*SPOT_EVERY : Infinity;
-    const fx=FIXED.filter(f=>f.t>=partStart && f.t<partEnd);
+    const day0=Math.floor(partStart/86400)*86400;
+    const daily=DAILY.flatMap(x=>[day0, day0+86400].map(d0=>({i:x.i, t:d0+x.s})));   // el tramo de noche cruza la medianoche
+    const fx=FIXED.concat(daily).filter(f=>f.t>=partStart && f.t<partEnd).sort((a,b)=>a.t-b.t);
     let fk=0;
     while(t<partEnd){
       if(fk<fx.length && t>=fx[fk].t-0.001){   // pieza fija (estreno): entra al terminar el tema en curso
@@ -660,6 +662,11 @@ try {
         p.tracks.push(Object.assign({}, p.tracks[x.track], {premiere:true}));
         return {i:p.tracks.length-1, t:Date.parse(x.at)/1000};
       }).sort((a,b)=>a.t-b.t);
+    // canciones diarias (playlist.json → "fixed.daily"): {track, times:["HH:MM", …]} en UTC, todos los días
+    const dl=p.fixed && Array.isArray(p.fixed.daily) ? p.fixed.daily : [];
+    DAILY=dl.filter(x=>x && Number.isInteger(x.track) && x.track>=0 && x.track<p.tracks.length && Array.isArray(x.times))
+      .flatMap(x=>x.times.filter(h=>/^([01]\d|2[0-3]):[0-5]\d$/.test(h))
+        .map(h=>({i:x.track, s:h.slice(0,2)*3600+h.slice(3)*60})));
     TL.clear();
   }
   function artistOf(x){ return x.spot ? t("spotTag") : (x.premiere ? x.artist+" · "+t("premiereTag") : x.artist); }
