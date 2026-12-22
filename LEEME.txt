@@ -17,7 +17,7 @@ CÓMO FUNCIONA (por si quieres tocar las entrañas)
     de cada canción, y los "dayparts" (tramos del día) con la
     rotación propia de cada uno.
   · audio/ contiene los archivos mp3.
-  · La parrilla actual son 129 piezas: las 20 de la casa más 109
+  · La parrilla actual son 130 piezas: las 20 de la casa más 110
     canciones románticas de los otros discos de Luis Fader, enlazadas
     (no copiadas: "file" es la dirección web del mp3), repartidas
     por tramos: cada tramo repite su rotación de corrido, sin parar,
