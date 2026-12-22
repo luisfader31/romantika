@@ -781,6 +781,30 @@
       "title": "Fuerte amor",
       "artist": "Luis Fader",
       "duration": 232.59
+    },
+    {
+      "file": "https://robertfader4-pixel.github.io/radiofader-musica/audio/music/it/sinea-di-notte.mp3",
+      "title": "Sinea di notte",
+      "artist": "Luis Fader",
+      "duration": 142.15
+    },
+    {
+      "file": "https://robertfader4-pixel.github.io/radiofader-musica/audio/music/it/i-lupi-saltarini.mp3",
+      "title": "I lupi saltarini",
+      "artist": "Luis Fader",
+      "duration": 149.88
+    },
+    {
+      "file": "https://robertfader4-pixel.github.io/radiofader-musica/audio/music/it/diecimila-libri.mp3",
+      "title": "Diecimila libri",
+      "artist": "Luis Fader",
+      "duration": 187.75
+    },
+    {
+      "file": "https://robertfader4-pixel.github.io/radiofader-musica/audio/music/it/la-porta-aperta.mp3",
+      "title": "La porta aperta",
+      "artist": "Luis Fader",
+      "duration": 172.44
     }
   ],
   "dayparts": [
@@ -796,21 +820,21 @@
       "name": "tarde",
       "from": 12,
       "to": 18,
-      "rotation": [1, 27, 29, 32, 127, 33, 9, 34, 40, 41, 46, 125, 13, 50, 52, 60, 129, 62, 4, 69, 74, 75, 128, 76, 14, 80, 90, 2, 96, 98, 103, 126, 105, 111, 113, 119, 120, 122]
+      "rotation": [1, 27, 29, 32, 127, 33, 9, 34, 40, 41, 132, 46, 125, 13, 50, 52, 60, 129, 62, 4, 69, 74, 75, 128, 76, 14, 80, 90, 2, 133, 96, 98, 103, 126, 105, 111, 113, 119, 120, 122]
     },
     {
       "key": "v",
       "name": "anochecer",
       "from": 18,
       "to": 21,
-      "rotation": [3, 20, 23, 30, 36, 10, 37, 42, 44, 51, 14, 55, 61, 66, 68, 13, 70, 71, 81, 85, 2, 86, 91, 97, 101, 104, 109, 112, 116, 120, 121, 122, 78]
+      "rotation": [3, 20, 23, 30, 36, 10, 133, 37, 42, 44, 51, 14, 55, 61, 66, 68, 13, 131, 70, 71, 81, 85, 2, 86, 91, 97, 101, 104, 109, 112, 132, 116, 120, 121, 122, 78]
     },
     {
       "key": "n",
       "name": "noche",
       "from": 21,
       "to": 6,
-      "rotation": [5, 15, 16, 17, 0, 19, 21, 24, 127, 7, 25, 28, 39, 12, 45, 125, 48, 53, 3, 56, 58, 59, 129, 10, 63, 64, 65, 11, 72, 73, 128, 79, 8, 83, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 126, 102, 103, 104, 105, 106, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 121, 123, 77]
+      "rotation": [5, 15, 16, 17, 0, 19, 21, 24, 130, 127, 7, 25, 28, 39, 12, 45, 125, 48, 53, 3, 56, 58, 59, 129, 10, 133, 63, 64, 65, 11, 72, 73, 128, 79, 8, 83, 92, 93, 94, 95, 96, 97, 98, 131, 99, 100, 101, 126, 102, 103, 104, 105, 106, 108, 109, 110, 111, 112, 113, 114, 132, 115, 116, 117, 118, 119, 121, 123, 77]
     }
   ],
   "fixed": {
