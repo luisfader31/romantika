@@ -835,6 +835,48 @@
       "title": "L'ultima nota la tieni tu",
       "artist": "Luis Fader",
       "duration": 202.94
+    },
+    {
+      "file": "https://luisfader.github.io/luisfadermusica/audio/mascheradivenezia/17-sale-e-gelsomino.mp3",
+      "title": "Sale e gelsomino",
+      "artist": "Luis Fader",
+      "duration": 176.40
+    },
+    {
+      "file": "https://luisfader.github.io/luisfadermusica/audio/mascheradivenezia/18-moretta.mp3",
+      "title": "Moretta",
+      "artist": "Luis Fader",
+      "duration": 149.90
+    },
+    {
+      "file": "https://luisfader.github.io/luisfadermusica/audio/mascheradivenezia/19-indovina-il-mio-nome.mp3",
+      "title": "Indovina il mio nome",
+      "artist": "Luis Fader",
+      "duration": 152.28
+    },
+    {
+      "file": "https://luisfader.github.io/luisfadermusica/audio/mascheradivenezia/20-due-meta.mp3",
+      "title": "Due metà",
+      "artist": "Luis Fader",
+      "duration": 182.98
+    },
+    {
+      "file": "https://luisfader.github.io/luisfadermusica/audio/mascheradivenezia/21-maschera-nera.mp3",
+      "title": "Maschera nera",
+      "artist": "Luis Fader",
+      "duration": 203.62
+    },
+    {
+      "file": "https://luisfader.github.io/luisfadermusica/audio/mascheradivenezia/22-dell-amore-parliamo-dopo.mp3",
+      "title": "Dell'amore parliamo dopo",
+      "artist": "Luis Fader",
+      "duration": 165.55
+    },
+    {
+      "file": "https://luisfader.github.io/luisfadermusica/audio/mascheradivenezia/23-lume-blu.mp3",
+      "title": "Lume blu",
+      "artist": "Luis Fader",
+      "duration": 190.20
     }
   ],
   "dayparts": [
@@ -843,28 +885,28 @@
       "name": "mañana",
       "from": 6,
       "to": 12,
-      "rotation": [6, 18, 22, 26, 8, 31, 35, 38, 135, 11, 43, 47, 49, 134, 4, 54, 57, 67, 9, 82, 84, 87, 13, 88, 89, 136, 95, 99, 102, 107, 108, 110, 115, 117]
+      "rotation": [6, 18, 22, 26, 8, 31, 35, 38, 145, 135, 11, 43, 47, 49, 134, 4, 54, 57, 67, 139, 9, 82, 84, 87, 13, 88, 89, 136, 95, 142, 99, 102, 107, 108, 110, 115, 117]
     },
     {
       "key": "t",
       "name": "tarde",
       "from": 12,
       "to": 18,
-      "rotation": [1, 27, 29, 32, 127, 33, 9, 34, 40, 41, 136, 132, 46, 125, 13, 50, 52, 60, 129, 62, 4, 69, 74, 75, 128, 76, 14, 80, 90, 2, 133, 137, 96, 98, 103, 126, 105, 111, 113, 119, 120, 122]
+      "rotation": [1, 27, 29, 32, 127, 33, 142, 9, 34, 40, 41, 136, 132, 46, 125, 13, 141, 50, 52, 60, 129, 62, 4, 69, 74, 139, 75, 128, 76, 14, 80, 144, 90, 2, 133, 137, 96, 98, 103, 126, 105, 111, 113, 119, 120, 122]
     },
     {
       "key": "v",
       "name": "anochecer",
       "from": 18,
       "to": 21,
-      "rotation": [3, 20, 23, 30, 36, 135, 10, 133, 37, 42, 44, 51, 14, 55, 61, 136, 134, 66, 68, 13, 131, 70, 71, 81, 85, 137, 2, 86, 91, 97, 101, 104, 109, 112, 132, 138, 116, 120, 121, 122, 78]
+      "rotation": [3, 20, 23, 143, 30, 36, 135, 10, 133, 37, 42, 44, 140, 51, 14, 55, 61, 136, 134, 66, 68, 144, 13, 131, 70, 71, 81, 85, 137, 2, 86, 91, 97, 101, 104, 109, 112, 132, 138, 116, 120, 121, 122, 78]
     },
     {
       "key": "n",
       "name": "noche",
       "from": 21,
       "to": 6,
-      "rotation": [5, 15, 16, 17, 0, 19, 21, 24, 130, 127, 7, 25, 135, 28, 39, 12, 45, 125, 48, 53, 3, 56, 58, 59, 129, 10, 133, 63, 64, 65, 11, 72, 73, 128, 79, 137, 8, 83, 92, 93, 94, 95, 96, 97, 98, 131, 99, 100, 101, 126, 102, 103, 104, 105, 106, 108, 109, 110, 111, 112, 138, 113, 114, 132, 115, 116, 117, 118, 119, 121, 123, 77]
+      "rotation": [5, 15, 16, 17, 0, 19, 21, 24, 143, 130, 127, 7, 25, 135, 28, 39, 145, 12, 45, 125, 48, 53, 3, 56, 140, 58, 59, 129, 10, 133, 63, 64, 65, 11, 72, 141, 73, 128, 79, 137, 8, 83, 92, 93, 94, 95, 96, 97, 98, 131, 99, 100, 101, 126, 102, 103, 104, 105, 106, 108, 109, 110, 111, 112, 138, 113, 114, 132, 115, 116, 117, 118, 119, 121, 123, 77]
     }
   ],
   "fixed": {
