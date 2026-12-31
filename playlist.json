@@ -925,6 +925,20 @@
       "title": "Dita di ghiaccio",
       "artist": "Luis Fader",
       "duration": 191.61
+    },
+    {
+      "file": "audio/spots/spot-novyj-god-2027-pozhelanie.mp3",
+      "title": "С Новым годом!",
+      "artist": "spot",
+      "duration": 43.52,
+      "spot": true
+    },
+    {
+      "file": "audio/spots/spot-novyj-god-2027-rob.mp3",
+      "title": "С Новым годом!",
+      "artist": "spot",
+      "duration": 54.39,
+      "spot": true
     }
   ],
   "dayparts": [
@@ -960,7 +974,9 @@
   "fixed": {
     "_note": "daily: canciones a horas fijas todos los días (hora UTC); entran al terminar el tema en curso y no van en ninguna rotation. «Mañana con vos en mis sueños»: tres veces al día (Luis, 2026-12-21).",
     "daily": [
-      { "track": 124, "times": ["06:30", "12:30", "18:30"] }
+      { "track": 124, "times": ["06:30", "12:30", "18:30"] },
+      { "_note": "Saludo de Año Nuevo, cada 2 horas hasta el 15 de enero inclusive, hora de Moscú (Luis, 2026-12-31).", "track": 154, "times": ["01:36", "03:36", "05:36", "07:36", "09:36", "11:36", "13:36", "15:36", "17:36", "19:36", "21:36", "23:36"], "from": "2026-12-31T09:40:00Z", "until": "2027-01-15T21:00:00Z" },
+      { "_note": "Saludo de Rob, cada 2 horas, alternado con el anterior.", "track": 155, "times": ["00:36", "02:36", "04:36", "06:36", "08:36", "10:36", "12:36", "14:36", "16:36", "18:36", "20:36", "22:36"], "from": "2026-12-31T09:40:00Z", "until": "2027-01-15T21:00:00Z" }
     ]
   },
   "spots": {
