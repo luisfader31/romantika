@@ -595,7 +595,7 @@ try {
     tl=[];
     let t=partStart, r=0, nextMark=SPOT_EVERY ? Math.ceil(partStart/SPOT_EVERY)*SPOT_EVERY : Infinity;
     const day0=Math.floor(partStart/86400)*86400;
-    const daily=DAILY.flatMap(x=>[day0, day0+86400].map(d0=>({i:x.i, t:d0+x.s})));   // el tramo de noche cruza la medianoche
+    const daily=DAILY.flatMap(x=>[day0, day0+86400].map(d0=>({i:x.i, t:d0+x.s})).filter(f=>f.t>=x.from && f.t<x.until));   // el tramo de noche cruza la medianoche
     const fx=FIXED.concat(daily).filter(f=>f.t>=partStart && f.t<partEnd).sort((a,b)=>a.t-b.t);
     let fk=0;
     while(t<partEnd){
@@ -663,10 +663,12 @@ try {
         return {i:p.tracks.length-1, t:Date.parse(x.at)/1000};
       }).sort((a,b)=>a.t-b.t);
     // canciones diarias (playlist.json → "fixed.daily"): {track, times:["HH:MM", …]} en UTC, todos los días
+    // (con "from"/"until" en ISO, solo entre esas fechas)
     const dl=p.fixed && Array.isArray(p.fixed.daily) ? p.fixed.daily : [];
     DAILY=dl.filter(x=>x && Number.isInteger(x.track) && x.track>=0 && x.track<p.tracks.length && Array.isArray(x.times))
       .flatMap(x=>x.times.filter(h=>/^([01]\d|2[0-3]):[0-5]\d$/.test(h))
-        .map(h=>({i:x.track, s:h.slice(0,2)*3600+h.slice(3)*60})));
+        .map(h=>({i:x.track, s:h.slice(0,2)*3600+h.slice(3)*60,
+          from:x.from ? Date.parse(x.from)/1000 : -Infinity, until:x.until ? Date.parse(x.until)/1000 : Infinity})));
     TL.clear();
   }
   function artistOf(x){ return x.spot ? t("spotTag") : (x.premiere ? x.artist+" · "+t("premiereTag") : x.artist); }
