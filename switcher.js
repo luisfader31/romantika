@@ -3,7 +3,7 @@
 (function () {
   const BASE = "https://luisfader.github.io/radiofader/";
   const STATIONS = [
-    { href: BASE + "ru/", name: "Radio Fader", note: "по-русски" },
+    { href: BASE + "ru/", name: "Радио Фадер", note: "по-русски" },
     { href: BASE + "es/", name: "Radio Fader", note: "en español" },
     { href: BASE + "it/", name: "Onda alla Fader", note: "in italiano" },
     { href: BASE + "onde/", name: "Волны любви", note: "музыка романа" },
